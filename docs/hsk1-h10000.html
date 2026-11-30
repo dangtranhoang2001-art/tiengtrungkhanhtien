@@ -293,7 +293,7 @@ body.done .tf.on,body.done .lt.on,body.done .o.on,body.done .pick.on{background:
 <div class="bar"><div class="in"><span><b id="prog">Đã làm 0/40</b><i id="warn"></i></span><span id="tm">⏱ 00:00</span><button id="sub">Nộp bài</button></div></div>
 <script>
 var KEY = {"1": "x", "2": "v", "3": "v", "4": "x", "5": "x", "6": "A", "7": "C", "8": "B", "9": "C", "10": "B", "11": "D", "12": "E", "13": "B", "14": "A", "15": "F", "16": "B", "17": "C", "18": "A", "19": "A", "20": "C", "21": "x", "22": "v", "23": "v", "24": "v", "25": "x", "26": "F", "27": "C", "28": "D", "29": "B", "30": "A", "31": "E", "32": "B", "33": "C", "34": "D", "35": "A", "36": "F", "37": "B", "38": "A", "39": "C", "40": "E"};
-var SEND_URL = "";   // dán link Apps Script (…/exec) vào đây để nhận bài về Google Sheet
+var SEND_URL = "https://script.google.com/macros/s/AKfycbwAoJWqk2mqU1q1pregrCZXLEmPMR5eUA32GaOe-OuZ_8eOtdsMVQzQOdVzu8-Ymrrj/exec";   // dán link Apps Script (…/exec) vào đây để nhận bài về Google Sheet
 var TITLE = "HSK 1 · Đề mẫu H10000 (BTVN)";
 var N = 40, ans = {}, done = false, confirmMiss = false, t0 = 0, tick = null, nSend = 0, report = "";
 function $(s,r){ return (r||document).querySelector(s); }

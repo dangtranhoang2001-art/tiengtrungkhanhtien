@@ -1,17 +1,18 @@
 /**
  * HSK 1 – Đề mẫu H10000 (BTVN) — nhận bài + Bảng vàng (thang 100)
  * Sheet: "BTVN – HSK 1 Đề mẫu H10000 (kết quả)"
- * Dán toàn bộ đoạn này vào: Google Sheet → Tiện ích mở rộng → Apps Script
+ * Dự án Apps Script độc lập (script.new), ghi vào Sheet theo SHEET_ID
  * Triển khai: Triển khai → Tùy chọn triển khai mới → Ứng dụng web
  *   - Thực thi dưới dạng: Tôi
  *   - Người có quyền truy cập: Bất kỳ ai
  * Copy link …/exec, dán vào biến SEND_URL trong docs/hsk1-h10000.html
  */
+var SHEET_ID = "1VNHrVAXsMwDd5aoyfb8SSow7MxJBwImvkveihEpjEwI";
 var HEADERS = ["Thời gian nộp","Lớp","Học sinh","Điểm (/100)","Thời gian làm (giây)","Thời gian làm",
   "Nghe (/50)","Đọc (/50)","Số câu đúng","Lần nộp","Chi tiết bài làm"];
 
 function sheet_() {
-  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var sh = SpreadsheetApp.openById(SHEET_ID).getSheets()[0];
   var cur = sh.getLastRow() ? sh.getRange(1,1,1,HEADERS.length).getValues()[0].join("|") : "";
   if (cur !== HEADERS.join("|")) {
     if (sh.getLastRow() > 0 && sh.getRange(1,1).getValue() !== HEADERS[0]) sh.insertRowBefore(1);
