@@ -151,6 +151,19 @@ body.done .tf.on,body.done .lt.on,body.done .o.on,body.done .pick.on{background:
 #sub{font:700 16px var(--vi);background:#000;color:#fff;padding:10px 20px;cursor:pointer}
 #sub:disabled{background:#999}
 #warn{display:block;color:var(--no);font-size:13px}
+.bxbtn{grid-column:1/-1;justify-self:start;margin:0}
+.bxh{margin:30px 0 0;border:2px solid #000;padding:16px 14px;font-family:var(--vi)}
+.bxh[hidden]{display:none}
+.bxh-head{text-align:center;font-family:var(--song);font-weight:700;font-size:24px;letter-spacing:2px}
+.bxh-sub{text-align:center;color:#333;margin:4px 0 12px;font-size:14px}
+.bxh-sub select,.bxh-sub button{font-size:14px;border:1px solid #000;background:#fff;padding:2px 6px;cursor:pointer}
+.bxh table{width:100%;border-collapse:collapse;font-size:15px}
+.bxh th,.bxh td{border:1px solid #000;padding:6px;text-align:center}
+.bxh th{background:#f0f0f0}
+.bxh td.nm{text-align:left;overflow-wrap:anywhere}
+.bxh tr.top1 td{background:#fff3c4;font-weight:700}.bxh tr.top2 td{background:#f2f2f2}.bxh tr.top3 td{background:#fbeee4}
+.bxh tr.me td{outline:2px solid var(--sel);outline-offset:-2px}
+.bxh .empty{text-align:center;color:#444;padding:10px}
 .foot{text-align:center;font-family:var(--song);font-size:14px;color:#333;margin-top:40px}
 
 @media (max-width:640px){
@@ -195,7 +208,8 @@ body.done .tf.on,body.done .lt.on,body.done .o.on,body.done .pick.on{background:
 <div class="info">
   <label for="stClass">Lớp</label><input id="stClass" placeholder="VD: K67" autocomplete="off" style="text-transform:uppercase;max-width:12rem">
   <label for="stName">Họ tên</label><input id="stName" placeholder="Nhập họ và tên" autocomplete="name">
-  <p class="note">Bấm ▶ để nghe từng phần (thanh nghe luôn hiện ở trên khi cuộn). Chọn đáp án cho cả 40 câu rồi bấm <b>Nộp bài</b> ở cuối màn hình. Mỗi câu 5 điểm, tổng 200 điểm, đạt từ 120 điểm.</p>
+  <p class="note">Bấm ▶ để nghe từng phần (thanh nghe luôn hiện ở trên khi cuộn). Chọn đáp án cho cả 40 câu rồi bấm <b>Nộp bài</b> ở cuối màn hình. Mỗi câu 2,5 điểm, tổng 100 điểm (Nghe 50 · Đọc 50). <b>Bảng vàng:</b> điểm cao đứng trên, bằng điểm thì ai làm nhanh hơn đứng trên; chỉ tính lần nộp đầu tiên.</p>
+  <button class="b2 bxbtn" id="viewBxh" type="button">🏆 Xem Bảng vàng</button>
 </div>
 <section class="sec" id="nghe"><h2 class="big">一、听　力</h2>
 <div class="part"><h3 class="bufen">第 一 部 分</h3><p class="ti">第 1-5 题</p><div class="player" data-lab="Phần 1 · Câu 1–5"><audio controls preload="none" src="audio/hsk1-h10000-p1.mp3">Trình duyệt không phát được file nghe.</audio><span class="pt">0′00″–3′15″</span></div>
@@ -273,6 +287,7 @@ body.done .tf.on,body.done .lt.on,body.done .o.on,body.done .pick.on{background:
 <div class="line4 qrow" id="q40" data-blank="40"><span class="n2">40．</span><div class="st"><div><span class="spk">男：</span><ruby>你<rt>Nǐ</rt></ruby><span class="bl">（<b class="blv"></b>）</span><ruby>爸爸<rt>bàba</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>衣服<rt>yīfu</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>吗<rt>ma</rt></ruby><span class="pz">？</span><br><span class="spk">女：</span><ruby>在<rt>Zài</rt></ruby><ruby>桌子<rt>zhuōzi</rt></ruby><ruby>后面<rt>hòumiàn</rt></ruby><span class="pz">。</span></div><span class="hq lets" data-q="40"><button class="lt" data-v="A">A</button><button class="lt" data-v="B">B</button><button class="lt" data-v="C">C</button><button class="lt" data-v="D">D</button><button class="lt" data-v="E">E</button><button class="lt" data-v="F">F</button></span></div></div>
 </div></section>
 <div id="result"></div>
+<div class="bxh" id="bxh" hidden><div class="bxh-head">🏆 BẢNG VÀNG 🏆</div><div class="bxh-sub">HSK 1 · Đề mẫu H10000 — Lớp <select id="bxhClass"></select> <button id="bxhReload" type="button">🔄</button></div><div id="bxhBody"></div></div>
 <p class="foot">HSK（一级）样卷</p>
 </div>
 <div class="bar"><div class="in"><span><b id="prog">Đã làm 0/40</b><i id="warn"></i></span><span id="tm">⏱ 00:00</span><button id="sub">Nộp bài</button></div></div>
@@ -321,7 +336,7 @@ $("#sub").onclick=function(){
     confirmMiss=true; return;
   }
   startT(); var sec=Math.round((Date.now()-t0)/1000); clearInterval(tick); $("#tm").textContent="⏱ "+mmss(sec)+" ✔";
-  done=true; document.body.classList.add("done"); lc.readOnly=nm.readOnly=true;
+  done=true; w.textContent=""; document.body.classList.add("done"); lc.readOnly=nm.readOnly=true;
   var L=0,R=0,rows=[];
   for(var q=1;q<=N;q++){
     var k=KEY[q], a=ans[q], ok=a===k, h=$('.hq[data-q="'+q+'"]');
@@ -335,26 +350,60 @@ $("#sub").onclick=function(){
     mark(q, ok?"Đúng":((a?"Sai":"Bỏ trống")+" · Đáp án: "+lab(q,k)), ok);
     rows.push(q+". Chọn: "+lab(q,a)+" · Đáp án: "+lab(q,k)+" → "+(ok?"Đúng":"Sai"));
   }
-  var tot=(L+R)*5, pass=tot>=120;
+  var tot=(L+R)*2.5, pass=tot>=60; function f(x){ return String(x).replace(".",","); }
   var res=$("#result"); res.style.display="block";
-  res.innerHTML='<h3>成绩 · Kết quả</h3><div>'+name.replace(/[<&]/g,"")+' · Lớp '+lop+'</div><div class="sc">'+tot+' / 200</div>'+
-    '<div class="sub2"><span>听力 Nghe: '+L*5+'/100 ('+L+'/20 câu)</span><span>阅读 Đọc: '+R*5+'/100 ('+R+'/20 câu)</span></div>'+
-    '<div class="pass '+(pass?'y':'n')+'">'+(pass?'Đạt (từ 120 điểm trở lên)':'Chưa đạt (cần 120 điểm)')+'</div><p id="send"></p>'+
+  res.innerHTML='<h3>成绩 · Kết quả</h3><div>'+name.replace(/[<&]/g,"")+' · Lớp '+lop+'</div><div class="sc">'+f(tot)+' / 100</div>'+
+    '<div class="sub2"><span>听力 Nghe: '+f(L*2.5)+'/50 ('+L+'/20 câu)</span><span>阅读 Đọc: '+f(R*2.5)+'/50 ('+R+'/20 câu)</span></div>'+
+    '<div class="pass '+(pass?'y':'n')+'">'+(pass?'Đạt (từ 60 điểm trở lên)':'Chưa đạt (cần 60 điểm)')+'</div><p id="send"></p>'+
     '<button class="b2" id="cp">📋 Sao chép kết quả</button><button class="b2" onclick="location.reload()">🔄 Làm lại</button>'+
     '<p class="hint">Kéo lên để xem lại: viền xanh là đáp án đúng, viền đỏ là câu em chọn sai.</p>';
   var sb=$("#sub"); sb.disabled=true; sb.textContent="Đã nộp";
   res.scrollIntoView({behavior:"smooth"});
-  report=TITLE.toUpperCase()+"\nHọc sinh: "+name+"\nLớp: "+lop+"\nThời gian làm: "+mmss(sec)+"\nĐiểm: "+tot+"/200 (Nghe "+L*5+"/100 · Đọc "+R*5+"/100) · đúng "+(L+R)+"/40 câu\n\n"+rows.join("\n");
+  report=TITLE.toUpperCase()+"\nHọc sinh: "+name+"\nLớp: "+lop+"\nThời gian làm: "+mmss(sec)+"\nĐiểm: "+f(tot)+"/100 (Nghe "+f(L*2.5)+"/50 · Đọc "+f(R*2.5)+"/50) · đúng "+(L+R)+"/40 câu\n\n"+rows.join("\n");
   $("#cp").onclick=function(){ var b=this; if(navigator.clipboard) navigator.clipboard.writeText(report).then(function(){ b.textContent="✅ Đã sao chép"; },function(){ prompt("Sao chép:",report); }); else prompt("Sao chép:",report); };
   var st=$("#send");
   if(!SEND_URL){ st.textContent="Bấm “Sao chép kết quả” rồi gửi cho thầy nhé."; return; }
   st.textContent="⏳ Đang gửi bài…"; nSend++;
-  fetch(SEND_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({bai:TITLE,lop:lop,hoc_sinh:name,tong:String(tot),nghe:String(L*5),doc:String(R*5),
+  fetch(SEND_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams({bai:TITLE,lop:lop,hoc_sinh:name,tong:String(tot),nghe:String(L*2.5),doc:String(R*2.5),
     so_cau_dung:(L+R)+"/40",giay:String(sec),lan_nop:String(nSend),chi_tiet:report})})
-    .then(function(){ st.textContent="✅ Đã gửi bài."; })
+    .then(function(){ st.textContent="✅ Đã gửi bài."; setTimeout(function(){ showBxh(lop,name); },1500); })
     .catch(function(){ st.textContent="⚠️ Chưa gửi được (lỗi mạng). Bấm “Sao chép kết quả” và gửi cho thầy nhé."; });
 };
 prog();
+// ===== BẢNG VÀNG =====
+var meName="";
+function norm(s){ return String(s).toUpperCase().replace(/\s+/g,""); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function jsonp(url,cb){
+  var nm="bxhcb"+Date.now(), sc=document.createElement("script"), ok=false;
+  window[nm]=function(d){ ok=true; cb(d); delete window[nm]; sc.remove(); };
+  sc.onerror=function(){ if(!ok){ ok=true; cb(null); } };
+  sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+nm+"&t="+Date.now();
+  document.body.appendChild(sc);
+  setTimeout(function(){ if(!ok){ ok=true; cb(null); } },15000);
+}
+function showBxh(lop,me){
+  if(me) meName=norm(me);
+  var box=$("#bxh"), body=$("#bxhBody"), sel=$("#bxhClass");
+  box.hidden=false; box.scrollIntoView({behavior:"smooth"});
+  if(!SEND_URL){ body.innerHTML='<div class="empty">Bảng vàng sắp mở, em quay lại sau nhé.</div>'; return; }
+  body.innerHTML='<div class="empty">⏳ Đang tải Bảng vàng…</div>';
+  jsonp(SEND_URL+(lop?"?lop="+encodeURIComponent(lop):""),function(d){
+    if(!d){ body.innerHTML='<div class="empty">⚠️ Chưa tải được Bảng vàng. Bấm 🔄 để thử lại.</div>'; return; }
+    var lops=d.lops||[]; if(lop && lops.indexOf(norm(lop))<0) lops.push(norm(lop));
+    sel.innerHTML=lops.map(function(l){ return '<option'+(l===d.lop?' selected':'')+'>'+esc(l)+'</option>'; }).join("");
+    if(!d.lop){ if(lops.length) showBxh(lops[0]); else body.innerHTML='<div class="empty">Chưa có bạn nào nộp bài.</div>'; return; }
+    var rows=d.bxh||[], md=["🥇","🥈","🥉"];
+    if(!rows.length){ body.innerHTML='<div class="empty">Lớp này chưa có bạn nào nộp bài.</div>'; return; }
+    body.innerHTML='<table><tr><th>Hạng</th><th>Học sinh</th><th>Điểm</th><th>Thời gian</th></tr>'+rows.map(function(r,i){
+      var mine=meName && norm(r.ten)===meName;
+      return '<tr class="'+(i<3?'top'+(i+1):'')+(mine?' me':'')+'"><td>'+(md[i]||(i+1))+'</td><td class="nm">'+esc(r.ten)+'</td><td>'+String(r.diem).replace(".",",")+'</td><td>'+mmss(Math.round(r.giay))+'</td></tr>';
+    }).join("")+'</table>';
+  });
+}
+$("#viewBxh").onclick=function(){ var l=norm($("#stClass").value); showBxh(l||""); };
+$("#bxhClass").onchange=function(){ showBxh(this.value); };
+$("#bxhReload").onclick=function(){ showBxh($("#bxhClass").value||norm($("#stClass").value)); };
 </script>
 </body>
 </html>
