@@ -6,7 +6,7 @@
  *   - Người có quyền truy cập: Bất kỳ ai
  */
 var HEADERS = ["Thời gian nộp","Lớp","Học sinh","Điểm (/10)","Thời gian làm (giây)","Thời gian làm",
-  "Bài 1 Nối từ (/2)","Bài 2 Chọn từ điền (/2)","Bài 3 Sắp xếp câu (/2)","Bài 4 Đọc – phán đoán (/2)","Bài 5 Sửa câu sai (/2)",
+  "Bài 1 Nghe – chọn đáp (/2)","Bài 2 Nhìn tranh (/2)","Bài 3 Hỏi – đáp (/2)","Bài 4 Suy luận (/2)","Bài 5 Ghép câu (/2)",
   "Lần nộp","Chi tiết bài làm"];
 
 function sheet_() {
