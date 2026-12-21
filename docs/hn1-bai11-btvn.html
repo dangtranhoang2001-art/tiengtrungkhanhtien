@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTVN Bài 11 我们都是留学生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a5f;--teal:#2f6f73;--brown:#8a5a2b;--ink:#222831;--mute:#666d78;--rule:#d9d4c9;--paper:#fff;--bg:#f2f0eb;--ok:#2e7d4f;--no:#b23b3b;--soft:#f7f5f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;line-height:1.6}
+.zh,.zhs,.hz{font-family:"Noto Serif SC","Songti SC","SimSun","Microsoft YaHei",serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+.sheet{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:22px 26px;margin-top:14px}
+.head{display:flex;gap:16px;align-items:center;border-bottom:3px double var(--navy);padding-bottom:12px}
+.head img{width:62px;height:62px;border-radius:50%;flex:none;border:1px solid var(--rule)}
+.head .book{font-size:.85rem;color:var(--mute);letter-spacing:.5px}
+.head h1{margin:2px 0 0;font-family:"Noto Serif SC",serif;font-size:1.65rem;color:var(--navy);font-weight:700}
+.head h1 span{font-family:Lora,serif;font-size:1.05rem;color:var(--ink);font-weight:500;margin-left:6px}
+.head .tch{font-size:.85rem;color:var(--mute)}
+.info{display:grid;grid-template-columns:150px 1fr;gap:12px;margin-top:14px}
+label{font-size:.85rem;color:var(--mute);display:block}
+input.t{width:100%;padding:9px 10px;font-size:1.05rem;border:0;border-bottom:1.5px solid var(--ink);background:transparent;border-radius:0}
+input.t:focus{outline:none;border-bottom-color:var(--teal);background:#f6faf9}
+.toc{margin:14px 0 4px;padding:0;list-style:none;counter-reset:x;font-size:.95rem}
+.toc li{padding:3px 0;border-bottom:1px dotted var(--rule)}
+.toc li{display:grid;grid-template-columns:190px 1fr;gap:8px}.toc b{font-family:"Noto Serif SC",serif;color:var(--navy)}
+td.zh{white-space:nowrap}
+.note{color:var(--mute);font-size:.92rem}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--navy);color:#fff;border:1px solid var(--navy);border-radius:4px;padding:10px 20px;font-weight:600;min-height:44px}
+.btn.line{background:#fff;color:var(--navy)}
+.btn:disabled{opacity:.4;cursor:default}
+.msg{color:var(--no);font-size:.92rem;min-height:20px;margin-top:6px}
+/* điều hướng */
+.nav{position:sticky;top:0;z-index:9;background:var(--bg);padding:10px 0 4px;display:flex;gap:4px;align-items:stretch}
+.tab{flex:1;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:4px 2px;color:var(--mute);line-height:1.25;min-height:46px}
+.tab .c{display:block;font-family:"Noto Serif SC",serif;font-weight:700;font-size:.95rem}
+.tab .v{display:block;font-size:.72rem}
+.tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab.done:not(.on){border-bottom:3px solid var(--teal)}
+.clock{background:#fff;border:1px solid var(--rule);border-radius:4px;padding:0 10px;display:flex;align-items:center;font-variant-numeric:tabular-nums;font-weight:600;color:var(--navy);white-space:nowrap}
+.part{display:none}.part.on{display:block}
+.ph{border-bottom:1px solid var(--navy);padding-bottom:6px;margin-bottom:8px}
+.ph h2{margin:0;font-family:"Noto Serif SC",serif;font-size:1.25rem;color:var(--navy)}
+.ph h2 small{font-family:Lora,serif;font-weight:500;font-size:1rem;color:var(--ink);margin-left:6px}
+.ph .pt{float:right;font-size:.85rem;color:var(--mute);font-family:inherit;margin-top:4px}
+.req{background:var(--soft);border-left:3px solid var(--teal);padding:6px 10px;font-size:.92rem;margin:8px 0 4px}
+.q{padding:12px 0;border-bottom:1px solid #eee9df}
+.q:last-child{border-bottom:0}
+.n{display:inline-block;min-width:26px;font-weight:700;color:var(--navy)}
+.zhs{font-size:1.3rem}
+/* 1. 连线 */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:8px}
+.ml,.mr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dotted var(--rule);min-height:46px}
+.ml .zh{font-size:1.4rem;flex:1}
+.mr b{color:var(--navy);min-width:20px}
+select{font:inherit;font-size:1rem;padding:5px 6px;border:1px solid #9aa3ad;border-radius:3px;background:#fff;min-width:64px;min-height:38px}
+select:disabled{opacity:1;background:#f4f2ee;color:var(--ink)}
+/* 2. 写数字 */
+.py{font-family:Lora,Georgia,serif;font-size:1.15rem;color:var(--teal)}
+.kind{font-size:.8rem;color:var(--mute);border:1px solid var(--rule);border-radius:3px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.q input.t{margin-top:6px;font-size:1.15rem}
+.q input.num{max-width:260px;letter-spacing:2px;font-variant-numeric:tabular-nums}
+.addr{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;margin-top:4px}.addr input.num{width:80px;text-align:center}
+.q input.hz{font-family:"Noto Serif SC",serif;font-size:1.25rem}
+.wrong{text-decoration:underline wavy #c46b6b;text-underline-offset:5px}
+/* 2. 选词填空 */
+.bank{display:flex;flex-wrap:wrap;gap:6px 10px;border:1px dashed var(--teal);padding:8px 12px;margin:8px 0 4px;font-family:"Noto Serif SC",serif;font-size:1.2rem}
+.bank span{padding:0 6px}.bank span.used{color:#b9b4aa;text-decoration:line-through}
+.q select.fill{font-family:"Noto Serif SC",serif;font-size:1.1rem;margin:0 4px;min-width:92px}
+.vi{font-size:.9rem;color:var(--mute)}
+.wd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}.wd span{font-family:"Noto Serif SC",serif;font-size:1.2rem;border:1px solid var(--rule);background:var(--soft);padding:1px 10px;border-radius:3px}
+/* 4. 阅读 */
+.text{border:1px solid var(--rule);padding:12px 16px;margin:8px 0 6px;background:var(--soft)}
+.text p{margin:0;font-family:"Noto Serif SC",serif;font-size:1.22rem;line-height:2;text-indent:2em;text-align:justify}
+.tf{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}
+.tf button{border:1px solid #9aa3ad;background:#fff;border-radius:3px;padding:3px 12px;min-height:38px;font-size:.95rem}
+.tf button.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tf button.key{outline:2px solid var(--ok);outline-offset:1px}
+/* 5. 提问 */
+u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:var(--brown)}
+/* phản hồi */
+.fb{margin-top:6px;font-size:.93rem;padding:5px 10px;border-left:3px solid;display:none}
+.fb.ok{display:block;border-color:var(--ok);background:#eef6f1}
+.fb.no{display:block;border-color:var(--no);background:#faf0ef}
+.fb.empty{display:block;border-color:#aaa;background:#f4f4f4}
+.fb .zh{font-size:1.1rem}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.locked .tf button{pointer-events:none}
+/* kết quả */
+.res h2{font-family:Lora,serif;color:var(--navy);margin:0 0 4px}
+.score{font-family:Lora,serif;font-size:2.6rem;font-weight:700;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+th,td{border:1px solid var(--rule);padding:6px 8px;text-align:left}
+th{background:var(--soft);font-weight:600}
+td.r{text-align:center;font-variant-numeric:tabular-nums}
+tr.me td{background:#eef6f1;font-weight:600}
+.medal{display:inline-block;width:22px;height:22px;border-radius:50%;text-align:center;line-height:22px;color:#fff;font-size:.8rem;font-weight:700}
+.m1{background:#c9a227}.m2{background:#8e99a6}.m3{background:#a86b3c}
+.empty{text-align:center;color:var(--mute);padding:12px}
+footer{text-align:center;color:var(--mute);font-size:.8rem;margin:20px 0 8px}
+[hidden]{display:none!important}
+@media(max-width:600px){.sheet{padding:16px}.info{grid-template-columns:110px 1fr}.cols{grid-template-columns:1fr}.tab .v{display:none}.toc li{grid-template-columns:1fr;gap:0}.head h1{font-size:1.35rem}.text p{font-size:1.12rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="sheet" id="gate">
+  <div class="head">
+    <div style="flex:1">
+      <div class="book">《汉语教程》第一册（上）· Bài tập về nhà</div>
+      <h1>第十一课　我们都是留学生<span>Bài 11</span></h1>
+      <div class="tch">汉语加油站</div>
+    </div>
+    <img alt="汉语加油站" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCACAAH4DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6W9KXFKBik61wG4EijPNBzVbUNRtdMtzPdzJGg4GerH0A7mhtLVglcsgE+59qrXepWljgXFwkZPRc5Y/QDmuI8WeILjV/DutRxFrOGOzeZHSTD7lZWXLqcLuxjHfdjNeb2XxZFrGtnrVn9uaEEJdmZknaPsxbY24AdH446k9ahSc4c1PU05bS5ZHs0/jSzUfuLe4mB6MQEU/TPJx6YzVZvG53Dbb2wTPDG4zkev3fz7j0rzu3+M3hFCGbw5JI78h5bjzS/bI3L834VOfj9oNucR6PdBfugxeSAT6cjr7VCp15dfw/zLbppbfid7H43bPz2UR7ER3AJ3enT8vX68VftfF9hcH94k8PIAJTcDnp93PH4dq8wf8AaC8PyFkn0C7lCAmQSCI7B33YXis29+OXheQqLTwtqCySD5DDc7A3OeBtIPPPSrVDELZpke0pPoe8Wl5b30fmWlxHOn96Nt1S9K+c9J+Il/488V6RpdtH/YunNeR7o4Z2DTkPube/y7jgYCgYBbpkivYbTxjNHdvBf277Q2CAuJIcgnDDuODyPQdc1VR+ysqnUmC578h1fP0p2c9Kit7iG6hWaCRJY2GVdTkGpQQRVIkB1peQOKSgE0AA6Uh4pagvLuHT7WW6nbEcSlj6n2HqT0oemoFbVdUj0u3DsrSSucRxL1c/0A7ntXlfif4ieGdP1a8i1vVtQF7aytA8ENnIHGD0jO7YFPGGPUEGulijn8TanNdXjNHbR481SvKIfuxLk/ePc4Hr6UeLvhd4a8cYn1Wx8i+CqiXNsdrqo6KwOVcAcfMD7Vz05Qqv94vd6G0oyh8D1PHtc8b6l45jKxW0eieE4CZFgd2D3zDrmQD5m9xwvOMnkQQB5bO5vLlRDdXe2GAGdle3Q8KuwjkAZJ6+nasvx54W8UeCtSbTcTy6THPmybyHEcwAypUqcAgdVBGCOlYya34zvzAy2uo3K2jMsbRQS5QkDI3j5ug7nvWeJw1Wq020l0V1t/wep34XFUKEWo3be7s/8juIrey/te3jjlgKWFsdub5guTwMHGQRhsjpTYbBpdLgd5Axlu1fb9pwQC569h9RzXIad/wnd5d3DWNnqb3MigyCO3mL7emW2j5h9c1qDSvirFaxxx6XrBWPaVAsZdvHIwhGAfcDNYf2XWdrNfejoeb0Vff7n/kdZCsUWu3kRlQxXFtH/wAvjFCMFSAQMt06Edqxz5dvo1nc+eUl0+Yhyt1l3QZViq4wBwemOlYc2n/FET/aJdI8QOSgjJ+xz7tuScbh82Mn1rKS98ZRyXcBsNTO+RvOjWCZWLA4O4jk8g8HPeh5XVirtr70KOa0W9L/AHP/ACOt1zT1+0GJLiONLphNbzNdFvss2MktgZ+Yf15HFdLo3xqWKGPRviPp9xHcwcQavaoSzgdHZTgsPdc57qK8kfV/FSWi6TLDdpbxJgQtFLHtBOckDGTx1PpXqXw/+EN/8QLc6p44kvo7WMx/Zl8oxyXC4ySpblUxt5ABOT9a68LQnSjyVLSj6r70cWMr0qzU4NqXo/uex3/hPxdp9wk9zoGoSahBA0a3HmW7wxyblYrt3fx4TnjvzkGvR7O7gvrZLiBi0bjjIwQe4Poaw7Lwro2gaONJ0zT4rXSxkvDFncGP/LTceS3qSTWXZXcvhfVGguGDwvgyMoOJEO0K4HqMnP4+1DapStH4fyOZJzjd/EduOaMmkDKyhlIKkZBHcUE10GIcYrjvGWoTXN5DplqN5QqXTBO6VvuA47c55I6jriumke7tkeeaSAxopZlAI4Az1rkdCEl1qU2ozBw8AMgVj0lkJABHYgE9eenTpXNXlzJQ2v8AkbUlZ83Y2LK2isIY7RArJb5LsuBulP3mI9OcCrySb89iDjrmokVY1ChWcLxywGT+Hf60oXdtQDYjHs3J9eRSQ2cJ8Yxm38PIwBBu5uP+2Jrk/Aul3d5p+sSvdDS9GS/l+16g8ibY0WMEqqk5LZI6jH16V1fxgCmPw0VBC/a58A9/3NZvhDQdO8RfDvX7K/sobn/ibXHkGVA3lSmJAHX0IzXPNQ9s3U2Ub/iehGTWDio7uVvwMbwR8YdH8Oa3qKXOjpZ6PdSbobhJWmuURRhfMDEll+82ByCx4Nepa14tM9paf2WbpftkfnIBF5c7JnGcSYEY/wBph3GASePMI7y3hUW+n6fa2mnXdiltOBGseyWRWPmA44xypHQ7G7ir+o6pql3pkd3M1xHDqlhALXUbeNpQjhCGQlQdpySQcY5PcULE1JrljHXy/r8jGdGnCSk9vP8Ar8zutNmlWAteHUdOumyVkF610p+oIH5Y/GqNz4dsvE1rd6jA0On61Bif7bE7eRcrtyshXONrAckYII69q4HWdFg8E+KtEOg3GqQ22q2k0lzY3s7SMrJ92Q7jkMT/AF+lathql5qnhpfDEDGO41nV5rJHQ8x2ikPMR6AbmH4mur2KUnB6qyf3trVd7nMpylFTW92vuSe/axxeupcDXNVlu4vLaayhnXLq4ZXV2DKVOMH8D7Cvofwz83hnRye9hb/+i1rxb4p28cPjjWEjXYiaZaxxgdgFfj8q9m8IsZPCOhuep062P/kJayw0VCpUitlb8jsxr5qFGXV3/M0pnWNWJIAArn9atDdWZWGNjc2mbi3BBG4Dlo/5Efh6Vrzb12NJGz46gAHB/Oq8zOoEsaOGiPmAsRk+o/EZraprozghpsQeENRW4tGsmkDGAboiWyWiyQD+BBH0xW+R61wj/wDEh8ShoGRY3ddjOOPKlPA/Bix/4DXX+beWx/fiFgejLmlRqacsug6kNbrqZ3ie8jTSJtkwzLtiySQpBPzc/TNU/DVvINKWQoT51y8hO3bhV+UDH1Gf/r1vPpa3sUMd4IpYoXDqB0YgHGR7da5bVp/H9l4zs5dEg07VfCUqp9oiGxJrfg7ijbsv0yPrj3rSGHlOXM3bQiVVRjZI6Lyt685ABzx2NOjtyeA2VPJDLn8q8o8TftA61pt3Zf2d4B1GKynujbk6ophmuWGAUjQdDkjk5HIFe2WqAwpIYGhd1DNGxBKEjlTjjj2rd4SULOXUyjiFK6R5b8YLQmPw6F3krdzY46fujWp8J9Klt9A1WG6gZRJqUjgMMblMcWCKY2teM4/E+sWWv6Poq+G4Flks9bn/AHUcLAAp5qs+SMnaSMdMg4rznTPjBr2o+L3t9Y8a6TounWd5FAraZprXFrek9V81uQMDGSe+RwM0Qy9uo530tY0nmCVFUbdbl74o/B/RdEMfilU1bUNPhug+o6eLjOIGzuaM9VwxBIzjBPTrXRR/F3TLTQ4IvCnhvUHRIxHbidUtrWMAcZfccj/dBJr1uS3WQ/MoI6EHoR715s3iPStS8Yar4O1eLRj4fjRUiWRRGBJhfkHODyT0xjFRUcaainpd2/rYulCpW5mtbK/9bnCaFbXPiLUbrV9U1CG/v5QBJLEcIgzwkY7ICOvtzyam0e3Xw/qN5rVrFeWU+kQT6fA94FMUuZCTJGDz8zHlm68gdMj0DVfg3oU9w95Z6hf6JtVRCti0ccdvtUKCoKn0z15yarr8KtK0C0bUtU1HWvEItk8yWKdkImx32gDgdcZx9abjKPNK/wDwy/yM7qbUUvRf13OJ8WwXOu+J5NRe2ZBc6TaSsm3kMUk4r1rwehXwhoQIKkadbgg9R+7WmXPiK1v/AAjda/oscLvChKi4i6FcZUj6dMGtLw3qD65oVlfz26W8k8e8xKcgc449u/41hSUfaPld+ZJ/LY6qzqexipKyi2vnuSSJuU8E1V+z9WVWPr6Vh/FXxNr3gvQIdV0C30q4aOb/AEiC/k8vdHgnKuWUAjHfOc8CuT+KvxN1fRvBnhbxZ4Zv7OJL65RLiAmOeFwyElGcf3WUglSO/pXWsJKdvM4HXUbnQeKLQJHZTklSolty3cY5U49cZA/3q6iw1KTULSCWBFdmhR3LttwSOlZejeKPCnxGhu4dI1G31JrFgJTErDynIIDKWAyODgjI4qzotjJDpdukySRyRgx/ITnAY4BPeuN0p06jXf8AQ6VUjOCN1IhJAY5QrqwKsMYBB6ivHPAPhjwN4f8AEPijSdI1ea706W0M2oyC7K2tlCW/dxK4Iy+MkvngDHc16wmsWWWikaQcfMHiYAA+vHArgI/BHgb4WWV7bS6LqGrWWq3aTNE8CzxxMzCOOMZwD8z4AOTyT716GGqRknGLv6HJWg002jyLS/F8Vp440zXddudd13wXo95La6XqM8Rchuqlj/HtOD/eIVfTFfRF5fWXxG8MXEXhLxctpNKAUvrFleSE5zhlPIz0IODVmWy8O+IPDDaVf6fb2+myJ5b2E4SIwjdgDapwhyOMHrWR4O+GngjwDdtc6QqLeMCpmnut74JHHJx3A6d66ZzjLW1mjGEJRdt0zxXwnJqXhqTxxDpniGzvbqG4mS8OrRSXTyWtuv7yfyw20ks2MNnPAzwa56/0ux0HQdIuLyfxddaM179otLiCGCySSVxkywoxd3OAME4A4HFe76d4B8IeBdU8Us93NdXPiG3lmeywHmW3yfMWPu2Wk789OuK57Tfg34Qgv7LTrjW/E13c6K6sLuW6EMFpg71VAwx2AITPTJxW6qxvcydKVrHTy+EYdM+Hc8GreJPEOox5+12815N5d1HuUbYSe/JIIbOMn0rgIfBsEOhaPaSRxS6pqt7ksrZaGEfKFPpksSfp7V7lq2mafqctu2oyI8KNmKF3AR39T/eOO1YltYeGz4uudS+0eXdxr5gWUhIm4UGRCfvAblBPQE+tfPYzCVK9TmSVtv8AN/oj6HAY+OGpcl33+dtF+r9Dy/Vzaw2Gqabfy6nd6pa3bQWsLyu0UMQP3sdM4zj6ivRtL0fWrLwJpq6TrKLOqCeRrpA0ZRuSvzDKqo/ka6i71PStLuoo557aG6vtxjXgPcbFyceuFFc94jvtN8UWltorHUbea7jjus+X5f2dD3kLEL3wUznngUQwEqfNNO7tZdPxCpmSq8sGrJO7vr0ttbbyOa8Ua5Pdx3kImupLaSxjuFW2YRxEk7WdlPJQnBwPWqGmwTLrnhm2t4Vs7iRVkaSGcu8kZ53N/d4Vvlrvrzwh4d1FdO+0y71igFtDsuNgnUduD834etc15HhvwZ43V7XSdckuXikWCKCIPESqK0jKWYE4VhntkkDniuZ5bXnVUnrqvuvd9PludEMxw8KTir3s+mjdrLr89jjPj1o+g6Lr8ut6joENwl3p0pS7mumKpecLGFiJxnlSTjGMnBIrBv4Lr4j22keGdK8N29zrHhg28l3eXBSzhmgKByfLwCEZj/d6c4+bFeyL8LvBU/jO48X3ES32pSbWCXM4ligfpuRD0JP1APQCqfib4R+E/FfiW68S3+p3sfnWyQXUVre+TFIBwrOVOegxjODX0sasUkux8zKm235mf8F/iNfeOjq9rN4esbC10+TZFd6cCLaXkjYMgEnHOR2PQcZ72SAqzYSUgsThGI7+mayfCHg/w/8ADTSJ7TRJbr7HdTGdI5pzMA23GE9Bxz/OtCz1SM2sPnvI02wGQiJiN3foPWvOxVSm52TsdlCE1G7KcWhzRSb2lhnB+8rllD88cA4/pSapFH4zTSBbXcNullqMV5c28ynzH8on5AMjGGAOeR8tbdcX4js5tI12PUrc4ErCVBnrKOGX6EMT+dcsWsN70Fp1NmvbaSZneIvhRJf27GyuLN7y/ur5rub7MGBW43BHPzA/ulOB1+8SBmpb74MR3c9xdm508XEzu+WtSQN00LYznOBHAEH+8T3rq7C9huYo5Lc5t5182E+gPVfqDV77UmArzLz2LCuyOMkYPDowfFngObxLq1zfpd2SLPa21sBLAWZBHcea2CCOHHynvwK5i/8AhbqBvbC2b7DfNNcXNxc6lPAzYXZKIw6lsFt1wxAGBlee2PQ0u4GcKJl+bgeh/GrYJHGciqjinbQl0Ucrq3gH7U/hyGz1COG20OFYEMsRleRQFGCCdpB2IeRkFQQaw9L+FF/Yi0Nxqmk3X2X7Kghks28mWKKB4tjjdz80hkHbd+GPSOPwpCKFiJoPZROa8W+BX8RzQPaXFjbRwaXd6dGslvvERmVAHTBGNuzGPQmsdfhH5klwL69s7mKW5gkBaJt6QI0LNAMttCnyFUHGcfr3h46H8qZmmsRJKweyR5lYfDrVLDxJpFoVW5srWaCaa4NvsjRY5Jp/3R3HG6SSMMuM/KOwrtPEXhS81zWZtQivreFRpFzp1uGjLNFLMVzKecEDYox+ta8kqxLudwq+pNQPM5zIRLFCi7idvzN/9alLFPcaoo5KX4T/AGbVLOfTLnT7Wyt47FXga2OZDbu75JBH3mZWJOTlBXP6p8MtS8OWVuNHeG/lMUEYiS1HlyzRwzDdL844Mk28HBwVGeAK9GXUiRlJHdD/AHlyVPp2zWdq2tNBbNdMnzxsYrYBSd8xGN2OeFGfXvWf1+xX1W4zba2Gk6R4Vs41mkt4EtPMGQsQSPDEEden09a1bLSjAHFxIJVOCqgn5Tzk596xPBGlCIS6g3PWGIkYJ5+dupJyQB+B4Ga6s9a5Ix9q/azWrN5PkXJF6BVTVtNTVrGS1dtrHlHA5Rux/wA9s1b9qXvW7SaszJO2pw2k3bafcTaZqBFvGXzyf+PeTJwR/ssAPzz61vhzE75t1LR/fBOB9fpTvEGgJq0YmjVRdRjAJ4Eij+Fj+eD2zXP6brP2ZVsNUDosOI1lYZeAgLlXH8S5P5e3NcTXs3yvbo/0OlPnV0dI2Zo2jnSRY9hJyQxPvx2py3UtrIYmmWTGRh+vA9vX+tV2uBDtPklSR8rxSnbIvX5T0/CpZLiGJIjayMhcE/eP49e/61fOlrfYnlbNWN98asRtJGcGncmsq31JBhgx4++m7OeuMZ78fjWkk0cgGyRWz0wa6IVFNaGUouO45lz6j6VGUGcn9akI5pCKskhntUuFAbgqdw+tVrq0lVQsa+ZFg5Udj64z0rQ4AJPFZ15qkaQNKkqRW68Pcv8AdHsg/ib6cfWonGNtSot9CjIPLDxynyQqAyzSMP3SjufQnsM1z5E/iPV47eGPy7ZF2xq6sPJh43OQcDex6Zz29DRd3dzr9ylhZ28ggLbxGx5b/ppLkEcHt/Xp12jaPBolp5EWGdzvlk2gF2x1wOg9BXJCHtHZfD+ZvKXIrvct28EVrbxwQqEjiUIi+gAwKfR14oPFdpzADkcUpNIMDpS8UDE7VnaxoNtq6h2JhuVXak6jkD0I7j/IrSwDRik4qSswTad0cK7an4YZo5I0+yO3KsN9u+W7f3TyPToetWYdUsboAs8mnOTylwPMiJ9nHToevoa7BlV1KsAQRggjg1jXfhTT7j5oPMs365hPy9c/dOR19MVyzw76ars/8zeNVddCa18jAlW1aYYwJLeUSrj25B/SrKX1pGxPkzRsepNu+T+OK5d/BF3bs0ltcW7sR94boW46dM5A6deR9M0HTvEsA2x/bCM/w3oPXryx7djjnuO9OMpR+yJxjL7R1f8AaUTHCx3Tn/Zgb+oqK51N4V3PHFbDs11KF/JRkmuZGkeIrkESNcDtl7zjjpwCevp+Rp9t4HumkEk91bw9M+WpkdvbLYH44z71XtKj2j+guSC3Y6/8SwtGWTfqGOd0g8m2HPoeW+hNVIdP1bxO6TXDbYAOJZEAQc/wRkfXnP4mulsfDen2TiVka5nA/wBbOd5/wFanXrQqMpfG/kDqKPwopaZpVpo9v5FomAxyztyzn1J/yBVzNLgUnGK3SsrIyeurEyaM+1OwKAo9TTEf/9k=">
+  </div>
+  <div class="info">
+    <div><label for="stClass">Lớp</label><input class="t" id="stClass" placeholder="K67" inputmode="numeric" autocomplete="off" style="text-transform:uppercase;font-weight:600"></div>
+    <div><label for="stName">Họ và tên</label><input class="t" id="stName" placeholder="NGUYỄN VĂN A" autocomplete="off" style="text-transform:uppercase"></div>
+  </div>
+  <ol class="toc">
+    <li><b>练习一　连线</b>Nối từ với nghĩa — 2 điểm</li>
+    <li><b>练习二　选词填空</b>Chọn từ điền vào chỗ trống — 2 điểm</li>
+    <li><b>练习三　连词成句</b>Sắp xếp từ thành câu — 2 điểm</li>
+    <li><b>练习四　阅读判断</b>Đọc đoạn văn, phán đoán đúng sai — 2 điểm</li>
+    <li><b>练习五　改错句</b>Sửa câu sai — 2 điểm</li>
+  </ol>
+  <p class="note">Tổng điểm: 10. Thời gian được tính từ lúc bấm “Bắt đầu”. Bảng vàng xếp theo điểm, bằng điểm xét thời gian; chỉ tính lần nộp đầu tiên.</p>
+  <div class="msg" id="gateMsg"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="startBtn">Bắt đầu làm bài</button>
+    <button class="btn line" id="viewBxh">Xem Bảng vàng</button>
+  </div>
+</div>
+
+<div id="quiz" hidden>
+  <div class="nav" id="nav"></div>
+
+  <section class="sheet part">
+    <div class="ph"><span class="pt">2 điểm</span><h2>练习一　连线<small>Nối từ với nghĩa</small></h2></div>
+    <div class="req">Chọn chữ cái (A–J) ứng với nghĩa đúng của mỗi từ. Các từ có nghĩa gần nhau, cần phân biệt kỹ. Mỗi chữ cái chỉ dùng một lần.</div>
+    <div class="cols"><div id="mL"></div><div id="mR"></div></div>
+    <div class="fb" id="mfb"></div>
+  </section>
+
+  <section class="sheet part">
+    <div class="ph"><span class="pt">2 điểm</span><h2>练习二　选词填空<small>Chọn từ điền vào chỗ trống</small></h2></div>
+    <div class="req">Chọn từ thích hợp trong khung điền vào mỗi chỗ trống. Mỗi từ chỉ dùng một lần.</div>
+    <div class="bank" id="bank"></div>
+    <div id="fillq"></div>
+  </section>
+
+  <section class="sheet part">
+    <div class="ph"><span class="pt">2 điểm</span><h2>练习三　连词成句<small>Sắp xếp từ thành câu</small></h2></div>
+    <div class="req">Sắp xếp các từ cho sẵn thành câu đúng theo nghĩa tiếng Việt, viết lại bằng chữ Hán. Dấu câu không ảnh hưởng điểm.</div>
+    <div id="ordq"></div>
+  </section>
+
+  <section class="sheet part">
+    <div class="ph"><span class="pt">2 điểm</span><h2>练习四　阅读判断<small>Đọc đoạn văn, phán đoán đúng (对) / sai (错)</small></h2></div>
+    <div class="req">Đọc kỹ đoạn văn, rồi phán đoán mỗi câu dưới đây đúng (对) hay sai (错) so với nội dung đoạn văn.</div><div class="text" id="text"></div>
+    <div id="tfq"></div>
+  </section>
+
+  <section class="sheet part">
+    <div class="ph"><span class="pt">2 điểm</span><h2>练习五　改错句<small>Sửa câu sai</small></h2></div>
+    <div class="req">Mỗi câu có một lỗi (dùng sai từ hoặc sai trật tự từ). Viết lại câu đúng bằng chữ Hán. Dấu câu không ảnh hưởng điểm.</div>
+    <div id="fixq"></div>
+  </section>
+
+  <div class="foot">
+    <button class="btn line" id="prevBtn">← Bài trước</button>
+    <button class="btn" id="nextBtn">Bài tiếp →</button>
+    <button class="btn" id="submitBtn" hidden>Nộp bài và chấm điểm</button>
+  </div>
+  <div class="msg" id="quizMsg" style="text-align:right"></div>
+</div>
+
+<div class="sheet res" id="result" hidden>
+  <h2>Kết quả</h2>
+  <div class="note">Học sinh: <b id="rName"></b> · Lớp <b id="rClass"></b> · Thời gian làm bài: <b id="rTime"></b></div>
+  <div class="score" id="scoreText"></div>
+  <table id="rTable"></table>
+  <p class="note" id="sendStatus"></p>
+  <p class="note">Bấm vào từng bài trên thanh điều hướng để xem đáp án và giải thích.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="copyBtn">Sao chép kết quả</button>
+    <button class="btn line" id="retryBtn">Làm lại</button>
+  </div>
+</div>
+
+<div class="sheet" id="bxh" hidden>
+  <div class="ph"><h2>Bảng vàng<small>第十一课 · 我们都是留学生</small></h2></div>
+  <div class="note">Lớp <select id="bxhClass"></select> <button class="btn line" id="bxhReload" style="padding:4px 12px;min-height:36px">Tải lại</button></div>
+  <div id="bxhBody"></div>
+</div>
+
+<footer>《汉语教程》第十一课 · 我们都是留学生 · 汉语加油站 · bản 21/12</footer>
+</div>
+
+<script>
+// ===================== NỘI DUNG =====================
+// Bài 1: 10 từ, có các cặp gần nghĩa (留学 / 留学生 / 学生, 教授 / 校长 / 秘书)
+var PAIRS = [["秘书","thư ký"],["教授","giáo sư"],["校长","hiệu trưởng"],["留学生","lưu học sinh"],["留学","du học, lưu học"],["学生","học sinh"],["欢迎","hoan nghênh, chào mừng"],["介绍","giới thiệu"],["一下儿","một chút, một lát"],["俩","hai (người)"]];
+// Bài 2: chọn từ điền, mỗi từ dùng một lần
+var BANK = ["也","都","先","位","俩","一下儿","吗","没什么"];
+var FILL = [
+ {pre:"我", post:"介绍一下儿，这是我朋友田芳。", a:"先"},
+ {pre:"这", post:"是王教授，他是我们的汉语老师。", a:"位"},
+ {pre:"他是留学生，我", post:"是留学生。", a:"也"},
+ {pre:"麦克是留学生，玛丽也是留学生，他们", post:"是留学生。", a:"都"},
+ {pre:"张东和田芳是好朋友，他们", post:"都学习英语。", a:"俩"},
+ {pre:"你是日本人", post:"？", a:"吗"},
+ {pre:"A：对不起，我不知道。　B：", post:"。", a:"没什么"},
+ {pre:"请你看", post:"，这是我的手机号码。", a:"一下儿"}
+];
+// Bài 3: sắp xếp từ thành câu (có nghĩa tiếng Việt để câu chỉ có một đáp án)
+var ORD = [
+ {w:["都","他们","留学生","是","俩","也"], vi:"Hai người họ cũng đều là lưu học sinh.", a:["他们俩也都是留学生"], show:"他们俩也都是留学生。"},
+ {w:["介绍","我","一下儿","先"], vi:"Tôi xin giới thiệu trước một chút.", a:["我先介绍一下儿"], show:"我先介绍一下儿。"},
+ {w:["不","我们","中国人","都","是"], vi:"Chúng tôi đều không phải là người Trung Quốc.", a:["我们都不是中国人"], show:"我们都不是中国人。"},
+ {w:["是","王教授","这","位"], vi:"Vị này là giáo sư Vương.", a:["这位是王教授"], show:"这位是王教授。"},
+ {w:["也","学习","她","汉语","吗"], vi:"Cô ấy cũng học tiếng Hán à?", a:["她也学习汉语吗"], show:"她也学习汉语吗？"},
+ {w:["大夫","都","我","是","爸爸妈妈"], vi:"Bố mẹ tôi đều là bác sĩ.", a:["我爸爸妈妈都是大夫"], show:"我爸爸妈妈都是大夫。"}
+];
+// Bài 4: đoạn văn
+var PASSAGE = "你们好！我先介绍一下儿。我叫山本，是日本人，我是留学生。这位是玛丽，她是美国人，她也是留学生，我们都学习汉语。那两位是我的中国朋友，他叫张东，她叫田芳。他们俩不是留学生，他们都是中国学生，他们都学习英语。张东的爸爸是大夫，田芳的妈妈也是大夫。我们的汉语老师是王老师，王老师也是教授。";
+var TF = [
+ {s:"山本是美国人。", a:false, why:"我叫山本，是日本人。"},
+ {s:"玛丽也是留学生。", a:true, why:"她是美国人，她也是留学生。"},
+ {s:"山本和玛丽都学习汉语。", a:true, why:"她也是留学生，我们都学习汉语。"},
+ {s:"张东和田芳也都是留学生。", a:false, why:"他们俩不是留学生，他们都是中国学生。"},
+ {s:"田芳学习英语。", a:true, why:"他们都学习英语。"},
+ {s:"张东的爸爸是老师。", a:false, why:"张东的爸爸是大夫。"},
+ {s:"张东的爸爸和田芳的妈妈都是大夫。", a:true, why:"张东的爸爸是大夫，田芳的妈妈也是大夫。"},
+ {s:"王老师不是教授。", a:false, why:"王老师也是教授。"}
+];
+// Bài 5: sửa câu sai
+var FIX = [
+ {s:"我是留学生，她是也留学生。", err:"是也", a:["我是留学生她也是留学生"], show:"我是留学生，她也是留学生。", why:"Phó từ 也 đứng sau chủ ngữ, trước động từ 是."},
+ {s:"都他们是中国学生。", err:"都他们", a:["他们都是中国学生"], show:"他们都是中国学生。", why:"Phó từ 都 đứng sau chủ ngữ (他们), trước động từ."},
+ {s:"他们俩个都是老师。", err:"俩个", a:["他们俩都是老师","他们两个都是老师","他们两个人都是老师"], show:"他们俩都是老师。", why:"俩 = 两个, sau 俩 không dùng thêm 个."},
+ {s:"你叫什么名字吗？", err:"吗", a:["你叫什么名字"], show:"你叫什么名字？", why:"Câu đã có đại từ nghi vấn 什么 thì không thêm 吗."},
+ {s:"这位是教授王。", err:"教授王", a:["这位是王教授"], show:"这位是王教授。", why:"Họ đứng trước chức danh: 王教授 (giáo sư Vương)."},
+ {s:"我们都也是留学生。", err:"都也", a:["我们也都是留学生"], show:"我们也都是留学生。", why:"Khi dùng cả hai, 也 đứng trước 都: 也都."}
+];
+var PTS = [2,2,2,2,2];
+var CN = ["练习一","练习二","练习三","练习四","练习五"];
+var NAMES = ["Nối từ","Chọn từ điền","Sắp xếp câu","Đọc – phán đoán","Sửa câu sai"];
+var LET = "ABCDEFGHIJ";
+var SEND_URL = "";
+
+// ===================== TIỆN ÍCH =====================
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function fmt(s){ s=Math.round(s); return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2); }
+function normClass(s){ var d=String(s).replace(/\D/g,""); return d ? "K"+d : ""; }
+function normName(s){ return String(s).toUpperCase().replace(/\s+/g," ").trim(); }
+function clean(s){ return String(s).replace(/[\s，。！？、：；,.!?:;“”"'（）()…—\-]/g,"").replace(/〇/g,"零"); }
+function hasHz(s){ return /[一-鿿]/.test(s); }
+
+var cur=0, submitted=false, t0=0, tick=null, elapsed=0, submitCount=0, lastReport="", rOrder=[], tfAns=[];
+
+// ===================== DỰNG BÀI =====================
+function build(){
+  $("nav").innerHTML = CN.map(function(c,i){ return '<button class="tab" data-i="'+i+'"><span class="c">'+c+'</span><span class="v">'+NAMES[i]+'</span></button>'; }).join("")+'<span class="clock" id="timer">00:00</span>';
+  // 1
+  rOrder = shuffle(PAIRS.map(function(p,i){ return i; }));
+  $("mR").innerHTML = rOrder.map(function(pi,k){ return '<div class="mr"><b>'+LET[k]+'.</b><span>'+esc(PAIRS[pi][1])+'</span></div>'; }).join("");
+  $("mL").innerHTML = PAIRS.map(function(p,i){ return '<div class="ml"><span class="n">'+(i+1)+'.</span><span class="zh">'+p[0]+'</span><select id="m'+i+'"><option value="">—</option>'+
+    LET.split("").map(function(l,k){ return '<option value="'+k+'">'+l+'</option>'; }).join("")+'</select></div>'; }).join("");
+  PAIRS.forEach(function(p,i){ $("m"+i).onchange = syncMatch; });
+  $("mfb").className="fb";
+  // 2
+  $("bank").innerHTML = BANK.map(function(w){ return '<span data-w="'+w+'">'+w+'</span>'; }).join("");
+  $("fillq").innerHTML = FILL.map(function(d,i){ return '<div class="q"><span class="n">'+(i+1)+'.</span><span class="zhs">'+d.pre+'<select class="fill" id="c'+i+'"><option value="">———</option>'+
+    BANK.map(function(w){ return '<option>'+w+'</option>'; }).join("")+'</select>'+d.post+'</span><div class="fb" id="cf'+i+'"></div></div>'; }).join("");
+  FILL.forEach(function(d,i){ $("c"+i).onchange = syncFill; });
+  // 3
+  $("ordq").innerHTML = ORD.map(function(d,i){ return '<div class="q"><span class="n">'+(i+1)+'.</span><span class="vi">'+esc(d.vi)+'</span><div class="wd">'+shuffle(d.w).map(function(w){ return '<span>'+w+'</span>'; }).join("")+'</div>'+
+    '<input class="t hz" id="o'+i+'" autocomplete="off" placeholder="Viết câu…"><div class="fb" id="of'+i+'"></div></div>'; }).join("");
+  // 4
+  $("text").innerHTML = "<p>"+PASSAGE+"</p>";
+  tfAns = TF.map(function(){ return null; });
+  $("tfq").innerHTML = TF.map(function(d,i){ return '<div class="q"><span class="n">'+(i+1)+'.</span><span class="zhs">'+d.s+'</span>'+
+    '<span class="tf"><button data-q="'+i+'" data-v="1">对 Đúng</button><button data-q="'+i+'" data-v="0">错 Sai</button></span><div class="fb" id="tf'+i+'"></div></div>'; }).join("");
+  // 5
+  $("fixq").innerHTML = FIX.map(function(d,i){ return '<div class="q"><span class="n">'+(i+1)+'.</span><span class="zhs">'+d.s+'</span><br>'+
+    '<input class="t hz" id="f'+i+'" autocomplete="off" placeholder="Viết lại câu đúng…"><div class="fb" id="ff'+i+'"></div></div>'; }).join("");
+  go(0);
+}
+function syncMatch(){
+  var used={}; PAIRS.forEach(function(p,i){ var v=$("m"+i).value; if(v!=="") used[v]=i; });
+  PAIRS.forEach(function(p,i){ $("m"+i).querySelectorAll("option").forEach(function(o){ if(o.value==="") return; o.disabled=(o.value in used)&&used[o.value]!==i; }); });
+}
+function syncFill(){
+  var used={}; FILL.forEach(function(d,i){ var v=$("c"+i).value; if(v) used[v]=i; });
+  FILL.forEach(function(d,i){ $("c"+i).querySelectorAll("option").forEach(function(o){ if(!o.value) return; o.disabled=(o.value in used)&&used[o.value]!==i; }); });
+  document.querySelectorAll("#bank span").forEach(function(sp){ sp.classList.toggle("used", sp.dataset.w in used); });
+}
+function go(i){
+  cur=i;
+  document.querySelectorAll(".part").forEach(function(p,k){ p.classList.toggle("on",k===i); });
+  document.querySelectorAll(".tab").forEach(function(t,k){ t.classList.toggle("on",k===i); t.classList.toggle("done",submitted||answered(k)); });
+  $("prevBtn").disabled=i===0; $("nextBtn").hidden=i===4; $("submitBtn").hidden=i!==4||submitted; $("quizMsg").textContent="";
+  window.scrollTo({top:$("quiz").offsetTop-4,behavior:"smooth"});
+}
+function filled(p,n){ for(var i=0;i<n;i++) if(!$(p+i).value.trim()) return false; return true; }
+function answered(k){
+  if(k===0) return filled("m",PAIRS.length);
+  if(k===1) return filled("c",FILL.length);
+  if(k===2) return filled("o",ORD.length);
+  if(k===3) return tfAns.every(function(v){ return v!==null; });
+  return filled("f",FIX.length);
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest(".tab"); if(t){ go(+t.dataset.i); return; }
+  var f=e.target.closest(".tf button"); if(f && !submitted){ tfAns[+f.dataset.q]=f.dataset.v==="1";
+    f.parentNode.querySelectorAll("button").forEach(function(x){ x.classList.toggle("sel",x===f); }); }
+});
+$("prevBtn").onclick=function(){ if(cur>0) go(cur-1); };
+$("nextBtn").onclick=function(){ if(cur<4) go(cur+1); };
+
+// ===================== BẮT ĐẦU =====================
+function startTimer(){ t0=Date.now(); clearInterval(tick); $("timer").textContent="00:00";
+  tick=setInterval(function(){ $("timer").textContent=fmt((Date.now()-t0)/1000); },1000); }
+$("stClass").addEventListener("input",function(){ this.value=normClass(this.value); });
+$("stName").addEventListener("blur",function(){ this.value=normName(this.value); });
+$("startBtn").onclick=function(){
+  var c=$("stClass"), n=$("stName"); c.value=normClass(c.value); n.value=normName(n.value);
+  if(!/^K\d{2,3}$/.test(c.value)){ $("gateMsg").textContent="Vui lòng ghi đúng tên lớp, ví dụ: K67."; c.focus(); return; }
+  if(!n.value){ $("gateMsg").textContent="Vui lòng ghi họ và tên."; n.focus(); return; }
+  $("gateMsg").textContent=""; c.readOnly=true; n.readOnly=true; this.hidden=true;
+  $("quiz").hidden=false; build(); startTimer();
+};
+
+// ===================== CHẤM =====================
+var confirmEmpty=false;
+function fb(el,cls,html){ el.className="fb "+cls; el.innerHTML=html; }
+$("submitBtn").onclick=function(){
+  var miss=[0,1,2,3,4].filter(function(k){ return !answered(k); });
+  if(miss.length && !confirmEmpty){ confirmEmpty=true;
+    $("quizMsg").textContent=miss.map(function(k){ return CN[k]; }).join("、")+" còn câu chưa làm. Bấm “Nộp bài” lần nữa nếu vẫn muốn nộp."; return; }
+  submitted=true; elapsed=Math.round((Date.now()-t0)/1000); clearInterval(tick); $("timer").textContent=fmt(elapsed);
+  var P=[0,0,0,0,0], TOT=[PAIRS.length,FILL.length,ORD.length,TF.length,FIX.length], REP=[[],[],[],[],[]];
+
+  // 1
+  var wrong=[];
+  PAIRS.forEach(function(p,i){ var v=$("m"+i).value, ok=v!==""&&rOrder[+v]===i;
+    if(ok) P[0]++; else wrong.push((i+1)+". "+p[0]+" → "+LET[rOrder.indexOf(i)]+". "+esc(p[1]));
+    REP[0].push((i+1)+". "+p[0]+" → "+(v===""?"(bỏ trống)":LET[+v])+(ok?" ✓":" ✗")); });
+  fb($("mfb"), wrong.length?"no":"ok", wrong.length ? "Đúng "+P[0]+"/"+PAIRS.length+". Đáp án các câu chưa đúng:<br><span class='zh'>"+wrong.join("<br>")+"</span>" : "Đúng toàn bộ "+PAIRS.length+"/"+PAIRS.length+".");
+  document.querySelectorAll("#mL select").forEach(function(s){ s.disabled=true; });
+
+  // 2
+  FILL.forEach(function(d,i){ var v=$("c"+i).value, ok=v===d.a;
+    if(ok){ P[1]++; fb($("cf"+i),"ok","Đúng."); } else fb($("cf"+i), v?"no":"empty", (v?"Chưa đúng. ":"Chưa làm. ")+"Đáp án: <span class='zh'>"+d.pre+"<b>"+d.a+"</b>"+d.post+"</span>");
+    REP[1].push((i+1)+". "+(v||"(bỏ trống)")+(ok?" ✓":" ✗ ("+d.a+")")); });
+  document.querySelectorAll("#fillq select").forEach(function(x){ x.disabled=true; });
+
+  // 3
+  ORD.forEach(function(d,i){ var raw=$("o"+i).value.trim(), s=clean(raw), ok=d.a.indexOf(s)>-1, f=$("of"+i);
+    var key="Câu đúng: <span class='zh'>"+d.show+"</span>";
+    if(ok){ P[2]++; fb(f,"ok","Đúng. "+key); }
+    else if(!raw) fb(f,"empty","Chưa làm. "+key);
+    else if(!hasHz(raw)) fb(f,"no","Cần viết bằng chữ Hán. "+key);
+    else fb(f,"no","Chưa đúng. "+key);
+    REP[2].push((i+1)+". "+(raw||"(bỏ trống)")+(ok?" ✓":" ✗ → "+d.show)); });
+
+  // 4
+  TF.forEach(function(d,i){ var v=tfAns[i], ok=v===d.a;
+    document.querySelectorAll('.tf button[data-q="'+i+'"]').forEach(function(b){ if((b.dataset.v==="1")===d.a) b.classList.add("key"); });
+    if(ok) P[3]++;
+    fb($("tf"+i), ok?"ok":(v===null?"empty":"no"), (ok?"Đúng. ":(v===null?"Chưa làm. ":"Chưa đúng. ")+"Đáp án: <b>"+(d.a?"对":"错")+"</b>. ")+"<span class='zh'>"+esc(d.why)+"</span>");
+    REP[3].push((i+1)+". "+(v===null?"(bỏ trống)":v?"对":"错")+(ok?" ✓":" ✗")); });
+
+  // 5
+  FIX.forEach(function(d,i){ var raw=$("f"+i).value.trim(), s=clean(raw), ok=d.a.indexOf(s)>-1, f=$("ff"+i);
+    var key="Câu đúng: <span class='zh'>"+d.show+"</span><br>Lỗi: <span class='zh wrong'>"+d.err+"</span> — "+esc(d.why);
+    if(ok){ P[4]++; fb(f,"ok","Đúng. "+key); }
+    else if(!raw) fb(f,"empty","Chưa làm. "+key);
+    else if(!hasHz(raw)) fb(f,"no","Cần viết bằng chữ Hán. "+key);
+    else if(s===clean(d.s)) fb(f,"no","Câu chưa được sửa. "+key);
+    else fb(f,"no","Chưa đúng. "+key);
+    REP[4].push((i+1)+". "+d.s+"\n   Bài làm: "+(raw||"(bỏ trống)")+(ok?" ✓":" ✗ → "+d.show)); });
+
+  document.querySelectorAll("#quiz input").forEach(function(x){ x.readOnly=true; });
+  document.body.classList.add("locked");
+  var r1=function(x){ return Math.round(x*10)/10; };
+  var S=P.map(function(p,k){ return p/TOT[k]*PTS[k]; }), score=r1(S.reduce(function(a,b){ return a+b; },0));
+  var lop=$("stClass").value, name=$("stName").value;
+  $("rName").textContent=name; $("rClass").textContent=lop; $("rTime").textContent=fmt(elapsed);
+  $("scoreText").textContent=score+" / 10";
+  $("rTable").innerHTML='<tr><th>Bài</th><th>Dạng bài</th><th class="r">Số câu đúng</th><th class="r">Điểm</th></tr>'+
+    S.map(function(s,k){ return '<tr><td class="zh">'+CN[k]+'</td><td>'+NAMES[k]+'</td><td class="r">'+P[k]+'/'+TOT[k]+'</td><td class="r">'+r1(s)+'/'+PTS[k]+'</td></tr>'; }).join("")+
+    '<tr><th colspan="3">Tổng</th><th class="r">'+score+'/10</th></tr>';
+  $("submitBtn").hidden=true; $("result").hidden=false; go(0); $("result").scrollIntoView({behavior:"smooth"});
+
+  var parts=S.map(function(s,k){ return CN[k]+": "+r1(s)+"/"+PTS[k]; });
+  lastReport="BTVN BÀI 11 我们都是留学生\nHọc sinh: "+name+"\nLớp: "+lop+"\nThời gian làm: "+fmt(elapsed)+"\nĐiểm: "+score+"/10 ("+parts.join(", ")+")\n\n"+
+    REP.map(function(r,k){ return CN[k]+" – "+NAMES[k].toUpperCase()+"\n"+r.join("\n"); }).join("\n\n");
+  var st=$("sendStatus");
+  if(!SEND_URL){ st.textContent="Bấm “Sao chép kết quả” rồi gửi cho giáo viên."; return; }
+  st.textContent="Đang gửi bài cho giáo viên…"; submitCount++;
+  var body=new URLSearchParams({"bai":"第十一课 · 我们都是留学生 (BTVN)","lop":lop,"giay":String(elapsed),"hoc_sinh":name,"diem":String(score),
+    "b1":r1(S[0])+"/2","b2":r1(S[1])+"/2","b3":r1(S[2])+"/2","b4":r1(S[3])+"/2","b5":r1(S[4])+"/2","lan_nop":String(submitCount),"chi_tiet":lastReport});
+  fetch(SEND_URL,{method:"POST",mode:"no-cors",body:body})
+    .then(function(){ st.textContent="Đã gửi bài cho giáo viên."; setTimeout(function(){ showBxh(lop,name); },1500); })
+    .catch(function(){ st.textContent="Chưa gửi được (lỗi mạng). Bấm “Sao chép kết quả” và gửi cho giáo viên."; });
+};
+$("copyBtn").onclick=function(){
+  var b=this, done=function(){ b.textContent="Đã sao chép"; setTimeout(function(){ b.textContent="Sao chép kết quả"; },2000); };
+  if(navigator.clipboard) navigator.clipboard.writeText(lastReport).then(done,function(){ window.prompt("Sao chép đoạn này:",lastReport); });
+  else window.prompt("Sao chép đoạn này:",lastReport);
+};
+$("retryBtn").onclick=function(){ submitted=false; document.querySelectorAll("#quiz input").forEach(function(x){ x.readOnly=false; }); confirmEmpty=false; document.body.classList.remove("locked"); $("result").hidden=true; build(); startTimer(); };
+
+// ===================== BẢNG VÀNG =====================
+var meName="";
+function jsonp(url,cb){
+  var name="bxhcb"+Date.now(), sc=document.createElement("script"), done=false;
+  window[name]=function(d){ done=true; cb(d); delete window[name]; sc.remove(); };
+  sc.onerror=function(){ if(!done){ done=true; cb(null); } };
+  sc.src=url+(url.indexOf("?")>-1?"&":"?")+"callback="+name+"&t="+Date.now();
+  document.body.appendChild(sc);
+  setTimeout(function(){ if(!done){ done=true; cb(null); } },15000);
+}
+function showBxh(lop,me){
+  if(me) meName=me.toUpperCase().replace(/\s+/g,"");
+  var box=$("bxh"), body=$("bxhBody"), sel=$("bxhClass");
+  box.hidden=false; body.innerHTML='<div class="empty">Đang tải…</div>'; box.scrollIntoView({behavior:"smooth"});
+  if(!SEND_URL){ body.innerHTML='<div class="empty">Bảng vàng bài này chưa mở.</div>'; return; }
+  jsonp(SEND_URL+(lop?"?lop="+encodeURIComponent(lop):""),function(d){
+    if(!d){ body.innerHTML='<div class="empty">Chưa tải được Bảng vàng. Bấm “Tải lại”.</div>'; return; }
+    var lops=d.lops||[]; if(lop && lops.indexOf(normClass(lop))<0) lops.push(normClass(lop));
+    sel.innerHTML=lops.map(function(l){ return '<option'+(l===d.lop?' selected':'')+'>'+esc(l)+'</option>'; }).join("");
+    if(!d.lop){ if(lops.length) showBxh(lops[0]); else body.innerHTML='<div class="empty">Chưa có học sinh nộp bài.</div>'; return; }
+    var rows=d.bxh||[];
+    if(!rows.length){ body.innerHTML='<div class="empty">Lớp này chưa có học sinh nộp bài.</div>'; return; }
+    body.innerHTML='<table><tr><th class="r">Hạng</th><th>Học sinh</th><th class="r">Điểm</th><th class="r">Thời gian</th></tr>'+rows.map(function(r,i){
+      var me=meName && r.ten.toUpperCase().replace(/\s+/g,"")===meName;
+      return '<tr class="'+(me?'me':'')+'"><td class="r">'+(i<3?'<span class="medal m'+(i+1)+'">'+(i+1)+'</span>':(i+1))+'</td><td>'+esc(r.ten)+'</td><td class="r">'+r.diem+'</td><td class="r">'+fmt(r.giay)+'</td></tr>'; }).join("")+'</table>';
+  });
+}
+$("bxhClass").onchange=function(){ showBxh(this.value); };
+$("bxhReload").onclick=function(){ showBxh($("bxhClass").value); };
+$("viewBxh").onclick=function(){ var c=$("stClass").value.trim(); showBxh(c?normClass(c):""); };
+</script>
+</body>
+</html>
