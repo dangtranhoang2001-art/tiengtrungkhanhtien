@@ -63,6 +63,7 @@ function batDau(x) {
   g = x; if (mang) mang.dong();
   mang = ketNoi(kenh(g.ma, 'hs'), nhanTin, n => { $('net').className = 'net' + (n ? ' on' : ''); $('mang').textContent = n ? 'Phòng ' + g.ma : 'Đang kết nối…'; if (n) phat(); });
   $('mang').textContent = 'Đang kết nối…'; doi();
+  setTimeout(() => { if (g === x && !$('net').classList.contains('on')) $('mang').textContent = 'Chưa nối được. Thử đổi sang mạng khác hoặc 4G'; }, 12000);
 }
 // điểm luôn tính lại từ lịch sử câu, nên sửa đáp án đúng thì điểm tự đúng theo
 function diemCau(q) {
