@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=4">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=5">
 <title>Nghe và chọn đáp án</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
@@ -14,7 +14,7 @@ form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label
 .to{border-radius:20px;padding:22px;text-align:center;background:#fff}.to h2{font-size:34px}.to.dung{background:var(--ok);color:#fff}.to.sai{background:var(--red);color:#fff}
 .gx{display:grid;gap:8px}.gx div{background:#fff;border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}.gx .opt{font-size:22px;border-radius:9px;padding:9px 4px}.gx .d{outline:4px solid var(--ok)}
 </style></head><body>
-<header><div class="logo">汉语<br>加油站</div><b id="ten0">Nghe và chọn đáp án</b><div class="sp"><span class="net" id="net"></span><span id="diem"></span></div></header>
+<header><div class="logo">汉语<br>加油站</div><b id="ten0"></b><div class="sp"><span class="net" id="net"></span><span id="diem"></span></div></header>
 <main>
 <form id="vao" autocomplete="off">
 <h1>Vào phòng</h1>
@@ -25,7 +25,7 @@ form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label
 </form>
 <div id="than" hidden style="display:contents"></div>
 </main>
-<script src="mqtt.min.js"></script><script src="chung.js?v=4"></script>
+<script src="mqtt.min.js"></script><script src="chung.js?v=5"></script>
 <script>
 {
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem('ntt-'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('ntt-'+k, JSON.stringify(v)); } catch {} } };
@@ -72,14 +72,13 @@ function ve(p) {
   const k = [st.v, st.ph, st.i, st.lo, st.c, st.doi, chon[st.i], st.ph === 'lobby' ? st.ps.length : '', st.ph === 'board' || st.ph === 'end' ? st.ps.map(x => x[3]).join() : ''].join('|');
   if (k === khoa) return; khoa = k;
   const a = chon[st.i], dau = `<h2>Câu ${st.i + 1}</h2>`;
-  if (st.ph === 'lobby') than.innerHTML = `<div class="to"><h2>Em đã vào phòng</h2><p>Chờ giáo viên bắt đầu. Đang có ${st.ps.length} bạn.</p></div><div class="road">${lan(p)}</div>`;
-  else if (st.ph === 'ask' && st.doi) than.innerHTML = `${dau}<div class="to"><h2>Nghe kỹ nhé</h2><p>Nút đáp án sẽ mở khi giáo viên bắt đầu tính giờ.</p></div>`;
+  if (st.ph === 'lobby') than.innerHTML = `<div class="to"><h2>${esc(p[1])}</h2><p>${st.ps.length} học sinh</p></div><div class="road">${lan(p)}</div>`;
   else if (st.ph === 'ask') {
-    than.innerHTML = `<div class="row" style="justify-content:space-between">${dau}<b id="dem"></b></div><div id="nut" class="l${st.lo}${a != null ? ' da' : ''}">${Array.from({ length: st.lo }, (_, i) => `<button class="opt o${LETTERS[i]}${a === i ? ' chon' : ''}" data-a="${i}" aria-pressed="${a === i}">${nhan(st.lo, i)}</button>`).join('')}</div><p style="font-weight:700;text-align:center">${a == null ? 'Nghe rồi chọn đáp án' : st.nhanh ? 'Đã gửi đáp án' : 'Đã gửi. Em có thể đổi trước khi giáo viên chốt.'}</p>`;
-  } else if (st.ph === 'lock') than.innerHTML = `${dau}<div class="to"><h2>Đã chốt đáp án</h2><p>${a == null ? 'Em chưa chọn câu này.' : 'Em chọn <b>' + nhan(st.lo, a) + '</b>.'} Chờ giáo viên công bố.</p></div>`;
+    than.innerHTML = `<div class="row" style="justify-content:space-between">${dau}<b id="dem"></b></div><div id="nut" class="l${st.lo}${a != null || st.doi ? ' da' : ''}">${Array.from({ length: st.lo }, (_, i) => `<button class="opt o${LETTERS[i]}${a === i ? ' chon' : ''}" data-a="${i}" aria-pressed="${a === i}"${st.doi ? ' disabled' : ''}>${nhan(st.lo, i)}</button>`).join('')}</div>`;
+  } else if (st.ph === 'lock') than.innerHTML = `${dau}<div class="to"><h2>${a == null ? '–' : nhan(st.lo, a)}</h2></div>`;
   else if (st.ph === 'reveal') {
     const b = st.an[toi.id], dung = b === st.c;
-    than.innerHTML = `${dau}<div class="to ${dung ? 'dung' : 'sai'}"><h2>${dung ? 'Đúng rồi! +' + p[5] : b == null ? 'Em chưa trả lời' : 'Chưa đúng'}</h2><p>Đáp án đúng: <b>${nhan(st.lo, st.c)}</b>${b != null && !dung ? ', em chọn ' + nhan(st.lo, b) : ''}</p></div><div class="gx">${Array.from({ length: st.lo }, (_, i) => `<div class="${i === st.c ? 'd' : ''}"><span class="opt o${LETTERS[i]}">${nhan(st.lo, i)}</span><span>${st.ps.filter(x => st.an[x[0]] === i).map(x => esc(x[1])).join(', ') || 'Không có bạn nào'}</span></div>`).join('')}</div>`;
+    than.innerHTML = `${dau}<div class="to ${dung ? 'dung' : 'sai'}"><h2>${dung ? 'Đúng rồi! +' + p[5] : b == null ? 'Em chưa trả lời' : 'Chưa đúng'}</h2><p>Đáp án đúng: <b>${nhan(st.lo, st.c)}</b>${b != null && !dung ? ', em chọn ' + nhan(st.lo, b) : ''}</p></div><div class="gx">${Array.from({ length: st.lo }, (_, i) => `<div class="${i === st.c ? 'd' : ''}"><span class="opt o${LETTERS[i]}">${nhan(st.lo, i)}</span><span>${st.ps.filter(x => st.an[x[0]] === i).map(x => esc(x[1])).join(', ') || '–'}</span></div>`).join('')}</div>`;
   } else {
     const h = xepHang(st.ps).find(x => x.p[0] === toi.id).h;
     than.innerHTML = `<div class="to"><h2>${st.ph === 'end' ? 'Kết quả: hạng ' : 'Em đang hạng '}${h}</h2><p>${p[3]} điểm, trong ${st.ps.length} bạn</p></div><div class="road" id="dg"></div>`;

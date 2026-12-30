@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=4">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=5">
 <title>Giáo viên: phòng nghe trực tiếp</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 28px;display:flex;flex-direction:column;gap:18px}
@@ -24,9 +24,9 @@ body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;
 #bao{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;font-weight:600;z-index:9}
 table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px}th,td{padding:8px 10px;text-align:center;border-bottom:1px solid #dfe6e2}td:nth-child(2),th:nth-child(2){text-align:left;white-space:nowrap}.cu{overflow-x:auto}.cu .x{color:var(--red);font-weight:700}.cu .v{color:var(--ok);font-weight:700}
 </style></head><body>
-<header><div class="logo">汉语<br>加油站</div><b>Phòng nghe trực tiếp<br>Giáo viên</b><div class="sp"><span class="net" id="net"></span><span id="mang">Chưa mở phòng</span></div></header>
+<header><div class="logo">汉语<br>加油站</div><div class="sp"><span class="net" id="net"></span><span id="mang">Chưa mở phòng</span></div></header>
 <main id="than"></main><div id="bao" role="status" hidden></div>
-<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=4"></script>
+<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=5"></script>
 <script>
 {
 const TOIDA = 60, than = $('than'), KEY = 'ntt-gv2';
@@ -44,11 +44,10 @@ const cau = () => g.cs[g.i];
 
 function caiDat() {
   const cu = kho.get(KEY), con = cu && cu.ph !== 'end' && Date.now() - cu.luc < 4 * 36e5;
-  than.innerHTML = `<h1>Thầy mở file nghe, học sinh bấm đáp án</h1>
-${con ? `<div class="the"><div class="row"><b>Phòng ${cu.ma} đang dở, có ${Object.keys(cu.ps).length} học sinh.</b><button class="dark" id="tiep">Vào lại phòng ${cu.ma}</button></div></div>` : ''}
-<div class="hai"><div class="the"><label>Đáp án của bài nghe (không bắt buộc)<input id="key" placeholder="Ví dụ: B C A Đ S D" autocomplete="off" spellcheck="false"><small>Gõ liền theo thứ tự câu. A B C D là trắc nghiệm, Đ và S là đúng sai, dấu ? là câu chưa có đáp án. Để trống thì thầy bấm đáp án đúng sau mỗi câu.</small></label><div class="key" id="xem"></div></div>
+  than.innerHTML = `${con ? `<div class="the"><div class="row"><b>Phòng ${cu.ma} đang dở, có ${Object.keys(cu.ps).length} học sinh.</b><button class="dark" id="tiep">Vào lại phòng ${cu.ma}</button></div></div>` : ''}
+<div class="hai"><div class="the"><label>Đáp án<input id="key" placeholder="Ví dụ: B C A Đ S D" autocomplete="off" spellcheck="false"></label><div class="key" id="xem"></div></div>
 <div class="the"><label>Kiểu câu trắc nghiệm<select id="loai"><option value="4">4 lựa chọn A B C D</option><option value="3">3 lựa chọn A B C</option><option value="2">Đúng / Sai</option></select></label>
-<label>Cách tính điểm<select id="nhanh"><option value="1">Theo thời gian: đúng càng nhanh càng nhiều điểm</option><option value="0">Đúng +1, sai 0 (không tính giờ)</option></select><small>Theo thời gian: bấm ngay được 1000 điểm, giảm dần còn 500 khi hết giờ, sai 0 điểm. Nút đáp án chỉ mở khi thầy bấm bắt đầu tính giờ.</small></label>
+<label>Cách tính điểm<select id="nhanh"><option value="1">Theo thời gian (1000 → 500)</option><option value="0">Đúng +1</option></select></label>
 <label id="lgiay">Thời gian trả lời mỗi câu<select id="giay"><option value="10">10 giây</option><option value="15">15 giây</option><option value="20">20 giây</option><option value="30">30 giây</option><option value="60">60 giây</option></select></label>
 <button class="main" id="mo">Mở phòng</button></div></div>`;
   $('key').value = cai.key; $('loai').value = cai.loai; $('nhanh').value = +cai.nhanh; $('giay').value = cai.giay;
@@ -118,7 +117,7 @@ function ve() {
   if (g.ph === 'lobby') {
     const link = new URL('./', location.href).href.replace(/#.*/, '') + '#p' + g.ma, qr = qrcode(0, 'M'); qr.addData(link); qr.make();
     than.innerHTML = `<div class="hai"><div class="bom"><h2>Mã phòng</h2><div class="so">${g.ma}</div><div class="qr">${qr.createSvgTag({ scalable: true, margin: 1 })}</div><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a><button data-l="chep" data-link="${esc(link)}">Chép link cho học sinh</button></div>
-<div class="bai"><h2>${ps.length ? ps.length + ' học sinh đã vào' : 'Chờ học sinh vào phòng'}</h2><ul>${ps.map(p => `<li><button data-kick="${p[0]}" title="Bấm để mời ra khỏi phòng">${xe(p[2])}<span>${esc(p[1])}</span></button></li>`).join('')}</ul>${ps.length ? '<p>Bấm vào tên để mời ra khỏi phòng.</p>' : ''}</div></div>
+<div class="bai"><h2>${ps.length} học sinh</h2><ul>${ps.map(p => `<li><button data-kick="${p[0]}" title="Bấm để mời ra khỏi phòng">${xe(p[2])}<span>${esc(p[1])}</span></button></li>`).join('')}</ul></div></div>
 <div class="row dk"><button class="main" data-l="batdau" ${ps.length ? '' : 'disabled'}>Bắt đầu câu 1</button><button data-l="huy">Đóng phòng</button></div>`;
     return;
   }
@@ -129,12 +128,12 @@ function ve() {
     veDuong($('dg'), het ? ps.map(p => [...p.slice(0, 5), 0]) : ps, null, het ? TOIDA : 10); return;
   }
   const da = Object.keys(q.an).filter(id => g.ps[id]).length, mo = g.ph === 'reveal', khoa = g.ph === 'lock';
-  than.innerHTML = `<div class="dau"><h1>Câu ${g.i + 1}${g.key.length ? ' / ' + Math.max(g.key.length, g.i + 1) : ''}</h1><b>${mo ? 'Đáp án: ' + nhan(q.lo, q.c) : khoa ? 'Bấm vào đáp án đúng' : g.nhanh && !g.han ? 'Đang nghe, chưa mở đáp án' : `Đã trả lời ${da}/${ps.length}`} <span id="dem"></span></b></div>
+  than.innerHTML = `<div class="dau"><h1>Câu ${g.i + 1}${g.key.length ? ' / ' + Math.max(g.key.length, g.i + 1) : ''}</h1><b>${mo ? 'Đáp án: ' + nhan(q.lo, q.c) : khoa ? 'Bấm vào đáp án đúng' : g.nhanh && !g.han ? '' : `Đã trả lời ${da}/${ps.length}`} <span id="dem"></span></b></div>
 <div id="cot" class="l${q.lo}">${Array.from({ length: q.lo }, (_, i) => { const n = Object.keys(q.an).filter(id => q.an[id] === i && g.ps[id]); const tag = khoa || mo ? 'button' : 'div';
     return `<${tag} class="opt o${LETTERS[i]}${mo ? i === q.c ? ' dg' : ' mo' : ''}" ${khoa || mo ? `data-c="${i}"` : ''}><span>${nhan(q.lo, i)}</span>${khoa || mo ? `<strong>${n.length} bạn</strong>` : ''}${mo ? `<em>${n.map(id => ten(id) + (g.nhanh && i === q.c ? ' ' + String(q.tg[id]).replace('.', ',') + 's' : '')).join(', ')}</em>` : ''}</${tag}>`; }).join('')}</div>
 ${mo ? '' : `<div class="chips">${ps.map(p => `<span class="${p[4] ? 'r' : ''}">${esc(p[1])}</span>`).join('')}</div>`}
 <div class="row dk">${g.ph === 'ask' ? `${!g.nhanh ? '<button class="main" data-l="chot">Chốt đáp án</button><button data-l="dem" data-s="10">Đếm 10 giây</button><button data-l="dem" data-s="20">Đếm 20 giây</button>' : g.han ? '<button class="main" data-l="chot">Chốt sớm</button>' : `<button class="main" data-l="dem" data-s="${g.giay}">Bắt đầu tính giờ (${g.giay} giây)</button>`}<div class="seg" aria-label="Kiểu câu">${[[4, 'ABCD'], [3, 'ABC'], [2, 'Đúng/Sai']].map(([v, t]) => `<button data-loai="${v}" aria-pressed="${q.lo === v}" ${da ? 'disabled' : ''}>${t}</button>`).join('')}</div>`
-    : khoa ? '<button data-l="molai">Cho chọn lại</button>' : `<button class="dark" data-l="bxh">Bảng xếp hạng</button>${nutTiep}`}</div>${mo ? '<p style="text-align:center">Bấm vào ô khác nếu cần sửa đáp án đúng, điểm sẽ tính lại.</p>' : ''}`;
+    : khoa ? '<button data-l="molai">Cho chọn lại</button>' : `<button class="dark" data-l="bxh">Bảng xếp hạng</button>${nutTiep}`}</div>`;
 }
 function hangKQ(ps) { const cs = g.cs.filter(q => q.xong); return { cs, r: xepHang(ps).map(({ h, p }) => ({ h, p, d: cs.filter(q => q.an[p[0]] === q.c).length })) }; }
 function bang(ps) {
