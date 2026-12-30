@@ -1,4 +1,4 @@
-const PB = 16;   // đổi số này khi cập nhật: máy học sinh còn bản cũ sẽ tự tải lại
+const PB = 17;   // đổi số này khi cập nhật: máy học sinh còn bản cũ sẽ tự tải lại
 // Phần dùng chung cho trang giáo viên và trang học sinh: kết nối + vẽ.
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -7,7 +7,7 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const nhan = (loai, i) => loai === 2 ? ['Đúng', 'Sai'][i] : LETTERS[i];   // loai: 2 = Đúng/Sai, 3–6 = A đến C–F
 const hinh = m => `<span class="ic" aria-hidden="true">${ICON[m % ICON.length]}</span>`;
 
-// Người chơi trong gói tin: [id, tên, icon, điểm, bài làm Part này ("0-2-1", '-' = chưa chọn), điểm Part này, tổng giây, giây Part này]
+// Người chơi trong gói tin: [id, tên, icon, điểm, bài làm Part này ("0-2-1", '-' = chưa chọn), điểm Part này, tổng giây, giây Part này, 1 = đã chốt]
 const DIEM = 5;   // điểm mỗi câu đúng; bằng điểm thì ai ít giây hơn xếp trên
 const phut = g => Math.floor(g / 60) + ':' + String(Math.floor(g % 60)).padStart(2, '0') + ',' + Math.floor(g * 10 % 10);
 function xepHang(ps) {
