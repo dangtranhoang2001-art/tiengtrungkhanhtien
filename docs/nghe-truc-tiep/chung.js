@@ -24,6 +24,23 @@ function veDuong(el, ps, me, toiDa) {
   }));
 }
 
+function phao() {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const d = document.createElement('div'), m = ['#e58f7b', '#f0c36b', '#59b8a6', '#7fa9d6', '#b49ad8', '#e59ab0']; d.className = 'phao';
+  d.innerHTML = Array.from({ length: 70 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${m[i % 6]};--q:${Math.random() * 1400 - 700}deg;animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .7}s"></i>`).join('');
+  document.body.append(d); setTimeout(() => d.remove(), 5000);
+}
+const dongHo = '<div class="tg" id="tg" hidden><div><i></i></div><b></b></div>';
+function chayGio(han, tong) {   // han: mốc hết giờ (ms), tong: tổng số giây
+  const t = $('tg'); if (!t) return; t.hidden = !han; if (!han) return;
+  const c = Math.max(0, han - Date.now()) / 1000;
+  t.querySelector('i').style.width = Math.min(100, c / tong * 100) + '%'; t.querySelector('b').textContent = Math.ceil(c); t.classList.toggle('gap', c <= 5);
+}
+function buc(ps) {
+  const r = xepHang(ps).slice(0, 3);
+  return `<div class="buc">${[1, 0, 2].map(i => r[i] ? `<div>${hinh(r[i].p[2])}<p>${esc(r[i].p[1])}</p><div class="b b${r[i].h}">${r[i].h}<small>${r[i].p[3]} điểm</small></div></div>` : '<div></div>').join('')}</div>`;
+}
+
 // Gửi/nhận qua nhiều máy chủ MQTT công cộng cùng lúc: một máy chủ hỏng thì vẫn chơi được.
 const MAYCHU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
   ? ['ws://localhost:9001']
