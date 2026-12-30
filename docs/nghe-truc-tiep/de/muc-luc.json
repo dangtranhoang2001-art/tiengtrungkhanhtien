@@ -1,0 +1,37 @@
+{
+ "muoi": "KaHLlpwInD/wZj1Pt14MkQ==",
+ "de": [
+  {
+   "id": "hsk3-bai-1",
+   "ten": "HSK 3 · Bài 1 周末你有什么打算",
+   "phan": [
+    {
+     "ten": "Nghe 1–20",
+     "tu": 0,
+     "den": 20
+    },
+    {
+     "ten": "Đọc 21–35",
+     "tu": 20,
+     "den": 35
+    }
+   ]
+  },
+  {
+   "id": "hsk3-bai-2",
+   "ten": "HSK 3 · Bài 2 他什么时候回来",
+   "phan": [
+    {
+     "ten": "Nghe 1–20",
+     "tu": 0,
+     "den": 20
+    },
+    {
+     "ten": "Đọc 21–35",
+     "tu": 20,
+     "den": 35
+    }
+   ]
+  }
+ ]
+}

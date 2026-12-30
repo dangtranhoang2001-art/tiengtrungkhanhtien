@@ -38,7 +38,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px}th,
 <script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=13"></script>
 <script>
 {
-const TOIDA = 60, than = $('than'), KEY = 'ntt-gv2';
+const TOIDA = 60, than = $('than'), KEY = 'ntt-gv3';
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 let giayCu = 0, veCu = '', g = null, mang, seq = 0, baoT;
 const cai = Object.assign({ loai: 4, key: '', nhanh: true, giay: 20 }, kho.get('ntt-cai2'));
@@ -48,9 +48,19 @@ function docKey(s) {
   return [...s.normalize('NFC').toUpperCase().replace(/ĐÚNG|√|✓/g, 'Đ').replace(/SAI|×|✗/g, 'S')].filter(c => /[A-FĐS?]/.test(c))
     .map(c => c === 'Đ' ? { lo: 2, c: 0 } : c === 'S' ? { lo: 2, c: 1 } : c === '?' ? { lo: 0, c: null } : { lo: 0, c: LETTERS.indexOf(c) });
 }
-// Đề nằm trong máy của giáo viên, không đăng lên mạng
-let kd = kho.get('ntt-de') || [];
-const deCua = () => g && g.de != null ? kd.find(d => d.ten === g.de) : null;
+// Đề nằm trong thư mục de/, đã khóa bằng mã giáo viên; chỉ mở được khi nhập đúng mã
+let ml = { de: [] }; const daMo = {};
+const deCua = () => g && g.de != null ? daMo[g.de] : null;
+const tu64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function moDe(id, ma) {
+  if (daMo[id]) return;
+  const f = await fetch('de/' + encodeURIComponent(id) + '.json', { cache: 'no-cache' }); if (!f.ok) throw Error('mang');
+  const j = await f.json(), c = crypto.subtle, th = new TextEncoder().encode(ma.toLowerCase().replace(/[^a-z0-9]/g, ''));
+  const k = await c.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: tu64(ml.muoi), iterations: 600000 }, await c.importKey('raw', th, 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  let x; try { x = await c.decrypt({ name: 'AES-GCM', iv: tu64(j.iv) }, k, tu64(j.d)); } catch { throw Error('ma'); }
+  daMo[id] = docDe(new TextDecoder().decode(x)); kho.set('ntt-ma', ma);
+}
+const loiDe = e => bao(e.message === 'ma' ? 'Sai mã giáo viên' : 'Chưa tải được đề, thầy kiểm tra mạng rồi thử lại');
 const cauDe = () => { const d = deCua(); return d && d.q[d.phan[g.phan].tu + g.i]; };
 const so = i => { const d = deCua(), q = d && d.q[d.phan[g.phan].tu + i]; return q ? q.n : i + 1; };
 function docDe(s) {
@@ -65,7 +75,7 @@ const cau = () => g.cs[g.i];
 function caiDat() {
   const cu = kho.get(KEY), con = cu && cu.ph !== 'end' && Date.now() - cu.luc < 4 * 36e5;
   than.innerHTML = `${con ? `<div class="the"><div class="row"><b>Phòng ${cu.ma} đang dở, có ${Object.keys(cu.ps).length} học sinh.</b><button class="dark" id="tiep">Vào lại phòng ${cu.ma}</button></div></div>` : ''}
-<div class="hai"><div class="the"><label>Đề<select id="de"></select></label><button class="dark" id="modef">Mở file đề</button><input type="file" id="filede" accept=".json,application/json" hidden aria-label="File đề"><label id="lkey">Đáp án<input id="key" placeholder="Ví dụ: B C A Đ S D" autocomplete="off" spellcheck="false"></label><div class="key" id="xem"></div></div>
+<div class="hai"><div class="the"><label>Đề<select id="de"></select></label><label id="lma">Mã giáo viên<input id="mgv" type="password" autocomplete="off" spellcheck="false"></label><label id="lkey">Đáp án<input id="key" placeholder="Ví dụ: B C A Đ S D" autocomplete="off" spellcheck="false"></label><div class="key" id="xem"></div></div>
 <div class="the"><label id="lloai">Kiểu câu trắc nghiệm<select id="loai"><option value="4">4 lựa chọn A B C D</option><option value="3">3 lựa chọn A B C</option><option value="2">Đúng / Sai</option></select></label>
 <label>Cách tính điểm<select id="nhanh"><option value="1">Theo thời gian (1000 → 500)</option><option value="0">Đúng +1</option></select></label>
 <label id="lgiay">Thời gian trả lời mỗi câu<select id="giay"><option value="10">10 giây</option><option value="15">15 giây</option><option value="20">20 giây</option><option value="30">30 giây</option><option value="60">60 giây</option></select></label>
@@ -74,24 +84,25 @@ function caiDat() {
   const hg = () => { $('lgiay').hidden = $('nhanh').value === '0'; }; $('nhanh').onchange = hg; hg();
   const xem = () => { $('xem').innerHTML = docKey($('key').value).map((k, i) => k.c == null ? `<span class="tr"><small>Câu ${i+1}</small>?</span>` : `<span class="o${LETTERS[k.c]}"><small>Câu ${i+1}</small>${k.lo === 2 || +$('loai').value === 2 && k.c < 2 ? nhan(2, k.c) : LETTERS[k.c]}</span>`).join(''); };
   const veDe = () => {
-    $('de').innerHTML = '<option value="">Không dùng đề</option>' + kd.map((d, i) => d.phan.map((p, j) => `<option value="${i}-${j}">${esc(d.ten)} · ${esc(p.ten)}</option>`).join('')).join('');
+    $('de').innerHTML = '<option value="">Không dùng đề</option>' + ml.de.map(d => d.phan.map((p, j) => `<option value="${esc(d.id)}|${j}">${esc(d.ten)} · ${esc(p.ten)}</option>`).join('')).join('');
     if (cai.de && [...$('de').options].some(o => o.value === cai.de)) $('de').value = cai.de;
     anDe();
   };
-  const anDe = () => { cai.de = $('de').value; ['lkey', 'xem', 'lloai'].forEach(i => { $(i).hidden = !!cai.de; }); };
+  const anDe = () => { cai.de = $('de').value; ['lkey', 'xem', 'lloai'].forEach(i => { $(i).hidden = !!cai.de; }); $('lma').hidden = !cai.de || !!kho.get('ntt-ma'); };
   $('de').onchange = anDe; veDe();
-  $('modef').onclick = () => $('filede').click();
-  $('filede').onchange = async e => {
-    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-    try { const d = docDe(await f.text()); kd = [...kd.filter(x => x.ten !== d.ten), d]; cai.de = kd.length - 1 + '-0'; kho.set('ntt-de', kd); veDe(); } catch { bao('File này không phải file đề'); }
-  };
   $('key').oninput = $('loai').onchange = xem; xem();
-  $('mo').onclick = () => {
+  $('mo').onclick = async () => {
     Object.assign(cai, { key: $('key').value, loai: +$('loai').value, nhanh: $('nhanh').value === '1', giay: +$('giay').value }); kho.set('ntt-cai2', cai);
-    const [a, b] = (cai.de || '').split('-'), d = cai.de ? kd[a] : null, dq = d && d.q.slice(d.phan[b].tu, d.phan[b].den);
-    batDau({ de: d ? d.ten : null, phan: d ? +b : 0, ma: String(Math.floor(10000 + Math.random() * 90000)), v: Date.now(), ph: 'lobby', i: 0, key: dq ? dq.map(q => ({ lo: q.o.length, c: q.c })) : docKey(cai.key), loai: cai.loai, nhanh: cai.nhanh, giay: cai.giay, ps: {}, kick: [], cs: [], han: 0 });
+    const [a, b] = (cai.de || '').split('|');
+    if (a) {
+      const ma = kho.get('ntt-ma') || $('mgv').value; if (!ma) { bao('Thầy nhập mã giáo viên'); $('mgv').focus(); return; }
+      const m = $('mo'); m.disabled = true; m.textContent = 'Đang mở đề…';
+      try { await moDe(a, ma); } catch (e) { if (e.message === 'ma') { try { localStorage.removeItem('ntt-ma'); } catch {} $('lma').hidden = false; } m.disabled = false; m.textContent = 'Mở phòng'; loiDe(e); return; }
+    }
+    const d = a ? daMo[a] : null, dq = d && d.q.slice(d.phan[b].tu, d.phan[b].den);
+    batDau({ de: a || null, phan: d ? +b : 0, ma: String(Math.floor(10000 + Math.random() * 90000)), v: Date.now(), ph: 'lobby', i: 0, key: dq ? dq.map(q => ({ lo: q.o.length, c: q.c })) : docKey(cai.key), loai: cai.loai, nhanh: cai.nhanh, giay: cai.giay, ps: {}, kick: [], cs: [], han: 0 });
   };
-  if (con) $('tiep').onclick = () => batDau(cu);
+  if (con) $('tiep').onclick = async () => { try { if (cu.de) await moDe(cu.de, kho.get('ntt-ma') || $('mgv').value || ''); batDau(cu); } catch (e) { loiDe(e); } };
 }
 function batDau(x) {
   g = x; if (mang) mang.dong();
@@ -223,5 +234,7 @@ tat = kho.get('ntt-tat') === true;
 const veLoa = () => { $('loa').textContent = 'Âm thanh: ' + (tat ? 'tắt' : 'bật'); $('loa').setAttribute('aria-pressed', !tat); };
 $('loa').onclick = () => { tat = !tat; kho.set('ntt-tat', tat); veLoa(); keu('dem'); }; veLoa();
 caiDat();
+try { localStorage.removeItem('ntt-de'); } catch {}
+fetch('de/muc-luc.json', { cache: 'no-cache' }).then(r => r.json()).then(x => { ml = x; if (!g) caiDat(); }).catch(() => bao('Chưa tải được danh sách đề'));
 }
 </script></body></html>
