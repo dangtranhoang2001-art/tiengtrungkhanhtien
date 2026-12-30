@@ -41,7 +41,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px}th,
 const TOIDA = 60, than = $('than'), KEY = 'ntt-gv3';
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 let giayCu = 0, veCu = '', g = null, mang, seq = 0, baoT;
-const cai = Object.assign({ loai: 4, key: '', nhanh: true, giay: 20 }, kho.get('ntt-cai2'));
+const cai = Object.assign({ loai: 4, key: '', nhanh: true, giay: 20 }, kho.get('ntt-cai3'));
 const bao = s => { $('bao').textContent = s; $('bao').hidden = false; clearTimeout(baoT); baoT = setTimeout(() => $('bao').hidden = true, 3500); };
 // Đáp án: "ABCĐS", "1B 2C 3A", "1-B, 2-C", "?" = chưa có
 function docKey(s) {
@@ -92,7 +92,7 @@ function caiDat() {
   $('key').oninput = $('loai').onchange = xem; xem();
   if (!ml.de.length && !mlLoi) { $('mo').disabled = true; $('mo').textContent = 'Đang tải đề…'; }
   $('mo').onclick = async () => {
-    Object.assign(cai, { key: $('key').value, loai: +$('loai').value, nhanh: $('nhanh').value === '1', giay: +$('giay').value }); kho.set('ntt-cai2', cai);
+    Object.assign(cai, { key: $('key').value, loai: +$('loai').value, nhanh: $('nhanh').value === '1', giay: +$('giay').value }); kho.set('ntt-cai3', cai);
     const [a, b] = (cai.de || '').split('|');
     if (a) {
       const ma = kho.get('ntt-ma') || $('mgv').value; if (!ma) { bao('Thầy nhập mã giáo viên'); $('mgv').focus(); return; }
