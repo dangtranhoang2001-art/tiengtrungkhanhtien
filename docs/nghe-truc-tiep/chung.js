@@ -1,4 +1,4 @@
-const PB = 15;   // đổi số này khi cập nhật: máy học sinh còn bản cũ sẽ tự tải lại
+const PB = 16;   // đổi số này khi cập nhật: máy học sinh còn bản cũ sẽ tự tải lại
 // Phần dùng chung cho trang giáo viên và trang học sinh: kết nối + vẽ.
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -7,24 +7,30 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 const nhan = (loai, i) => loai === 2 ? ['Đúng', 'Sai'][i] : LETTERS[i];   // loai: 2 = Đúng/Sai, 3–6 = A đến C–F
 const hinh = m => `<span class="ic" aria-hidden="true">${ICON[m % ICON.length]}</span>`;
 
-// Người chơi trong gói tin: [id, tên, màu, điểm, đã trả lời, điểm câu này]
+// Người chơi trong gói tin: [id, tên, icon, điểm, bài làm Part này ("0-2-1", '-' = chưa chọn), điểm Part này, tổng giây, giây Part này]
+const DIEM = 5;   // điểm mỗi câu đúng; bằng điểm thì ai ít giây hơn xếp trên
+const phut = g => Math.floor(g / 60) + ':' + String(Math.floor(g % 60)).padStart(2, '0') + ',' + Math.floor(g * 10 % 10);
 function xepHang(ps) {
-  const s = [...ps].sort((a, b) => b[3] - a[3]);
+  const s = [...ps].sort((a, b) => b[3] - a[3] || a[6] - b[6]);
   let h = 0;
-  return s.map((p, i) => { if (!i || p[3] !== s[i - 1][3]) h = i + 1; return { h, p }; });
+  return s.map((p, i) => { if (!i || p[3] !== s[i - 1][3] || p[6] !== s[i - 1][6]) h = i + 1; return { h, p }; });
 }
+// Phần dùng chung khi hiện một câu: nhóm câu có chung bảng lựa chọn (tranh, câu dài) thì bảng hiện một lần
+const chungBang = qs => qs.length > 1 && qs.every(q => q.o.length > 3 && (q.tranh || q.o.join('|') === qs[0].o.join('|'))) && (qs[0].tranh || qs[0].o.some(x => x.length > 4));
+const bangChung = (q, tr) => `<div class="bang${q.tranh ? ' tranh' : ''}">${q.o.map((x, i) => `<div><b class="o${LETTERS[i]}">${LETTERS[i]}</b>${q.tranh ? tr[i] ? `<img src="${tr[i]}" alt="Tranh ${LETTERS[i]}">` : '' : `<span>${esc(x)}</span>`}</div>`).join('')}</div>`;
+
 // dong = true: bắt đầu từ thứ hạng trước câu này rồi chạy sang thứ hạng mới. Trả về true nếu có bạn đổi hạng.
 function veDuong(el, ps, me, toiDa, dong) {
-  const moi = xepHang(ps), cu = xepHang(ps.map(p => [p[0], p[1], p[2], p[3] - p[5]]));
+  const moi = xepHang(ps), cu = xepHang(ps.map(p => [p[0], p[1], p[2], p[3] - p[5], 0, 0, p[6] - p[7]]));
   const max = Math.max(1, ...ps.map(p => p[3])), maxCu = Math.max(1, ...cu.map(x => x.p[3]));
   let ds = moi.slice(0, toiDa);
   const m = moi.find(x => x.p[0] === me);
   if (m && !ds.includes(m)) ds = [...ds, m];
   const o = ds.map(({ h, p }, i) => { const k = cu.findIndex(x => x.p[0] === p[0]), c = cu[k]; return { h, p, i, k: Math.min(k, ds.length), hc: c.h, dc: c.p[3], len: k - moi.findIndex(x => x.p[0] === p[0]) }; });
   const mui = x => !p0(ps) && x.len ? `<small class="${x.len > 0 ? 'len' : 'xuong'}">${x.len > 0 ? '▲' : '▼'}${Math.abs(x.len)}</small>` : '';
-  el.innerHTML = o.map(x => `<div class="lane${x.p[0] === me ? ' me' : ''}"><b>${dong ? x.hc : x.h}</b><div class="trk"><div class="car">${hinh(x.p[2])}<span>${esc(x.p[1])}${x.p[5] ? ' +' + x.p[5] : ''}${mui(x)}</span></div></div><div class="sc">${dong ? x.dc : x.p[3]}</div></div>`).join('');
+  el.innerHTML = o.map(x => `<div class="lane${x.p[0] === me ? ' me' : ''}"><b>${dong ? x.hc : x.h}</b><div class="trk"><div class="car">${hinh(x.p[2])}<span>${esc(x.p[1])}${x.p[5] ? ' +' + x.p[5] : ''}${mui(x)}</span></div></div><div class="sc"><span>${dong ? x.dc : x.p[3]}</span><small>${phut(x.p[6])}</small></div></div>`).join('');
   const lanes = [...el.children], xe = [...el.querySelectorAll('.car')], rong = Math.max(0, ...xe.map(c => c.offsetWidth)), cao = lanes[0] ? lanes[0].offsetHeight : 0;
-  const x = (c, t) => { c.style.left = Math.max(0, (c.parentNode.clientWidth - rong) * t) + 'px'; };   // cùng điểm thì icon thẳng hàng
+  const x = (c, t) => { c.style.left = Math.max(0, (c.parentNode.clientWidth - rong - 10) * t) + 'px'; };   // cùng điểm thì icon thẳng hàng
   if (!dong) { xe.forEach((c, i) => x(c, o[i].p[3] / max)); return false; }
   el.classList.add('yen');
   o.forEach((v, i) => { x(xe[i], v.dc / maxCu); lanes[i].style.transform = `translateY(${(v.k - i) * cao}px)`; lanes[i].style.zIndex = v.len > 0 ? 2 : 1; });
@@ -33,7 +39,7 @@ function veDuong(el, ps, me, toiDa, dong) {
     if (!el.isConnected) return;
     o.forEach((v, i) => { x(xe[i], v.p[3] / max); lanes[i].style.transform = ''; lanes[i].firstChild.textContent = v.h; if (v.len > 0) lanes[i].classList.add('vuot'); });
     const t0 = performance.now(), dem = t => {
-      const k = Math.min(1, (t - t0) / 1100); o.forEach((v, i) => { lanes[i].lastChild.textContent = Math.round(v.dc + (v.p[3] - v.dc) * k); });
+      const k = Math.min(1, (t - t0) / 1100); o.forEach((v, i) => { lanes[i].lastChild.firstChild.textContent = Math.round(v.dc + (v.p[3] - v.dc) * k); });
       if (k < 1) requestAnimationFrame(dem); else setTimeout(() => lanes.forEach(l => l.classList.remove('vuot')), 500);
     };
     requestAnimationFrame(dem);
@@ -78,7 +84,7 @@ function chayGio(han, tong) {   // han: mốc hết giờ (ms), tong: tổng s�
 }
 function buc(ps) {
   const r = xepHang(ps).slice(0, 3);
-  return `<div class="buc">${[1, 0, 2].map(i => r[i] ? `<div>${hinh(r[i].p[2])}<p>${esc(r[i].p[1])}</p><div class="b b${r[i].h}">${r[i].h}<small>${r[i].p[3]} điểm</small></div></div>` : '<div></div>').join('')}</div>`;
+  return `<div class="buc">${[1, 0, 2].map(i => r[i] ? `<div>${hinh(r[i].p[2])}<p>${esc(r[i].p[1])}</p><div class="b b${i + 1}">${r[i].h}<small>${r[i].p[3]} điểm · ${phut(r[i].p[6])}</small></div></div>` : '<div></div>').join('')}</div>`;
 }
 
 // Gửi/nhận qua nhiều máy chủ MQTT công cộng cùng lúc: một máy chủ hỏng thì vẫn chơi được.

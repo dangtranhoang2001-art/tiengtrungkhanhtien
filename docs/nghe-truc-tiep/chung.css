@@ -32,6 +32,16 @@ header b{font-size:20px;line-height:1.15}header .sp{margin-left:auto;text-align:
 .lane .trk{border-right:10px solid;border-image:repeating-linear-gradient(#fff 0 8px,#33454c 8px 16px) 10}
 .road{position:relative}.lane{background:var(--road);transition:transform 1.1s cubic-bezier(.5,.05,.2,1),background .4s}.lane.me{background:#6d868e}.lane.vuot{background:#3d8a7c;border-radius:12px}.yen .lane,.yen .car{transition:none!important}
 .lane small{display:inline-block;margin-left:8px;border-radius:99px;padding:0 9px;font-size:14px;font-weight:700;background:#fff}.len{color:var(--ok)}.xuong{color:#a9553f}
+.lane .sc{line-height:1.05}.lane .sc small{display:block;background:none;margin:0;padding:0;font-size:14px;font-weight:600;opacity:.85}.lane{grid-template-columns:34px minmax(0,1fr) 78px!important}
+/* câu hỏi theo Part */
+.bang{display:grid;gap:8px;font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.bang div{background:#fff;border-radius:12px;display:flex;align-items:center;gap:10px;overflow:hidden;box-shadow:0 3px 10px rgba(43,61,69,.1)}
+.bang b,.lc b{flex:none;color:#fff;border-radius:9px;display:grid;place-content:center;width:1.7em;height:1.7em;font:800 1em/1 "Baloo 2",sans-serif}
+.bang.tranh{grid-template-columns:repeat(3,minmax(0,1fr))}.bang.tranh div{position:relative;justify-content:center}.bang.tranh b{position:absolute;left:6px;top:6px}.bang img{display:block;width:100%;object-fit:contain}
+.c{background:#fff;border-radius:18px;padding:14px;display:grid;gap:10px;align-content:start;box-shadow:0 4px 14px rgba(43,61,69,.1);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}.c h3{margin:0;font:800 1.3em/1.1 "Baloo 2",sans-serif;color:var(--tr);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.c p{white-space:pre-line;line-height:1.55}.c p.s{font-weight:700;font-size:1.12em;line-height:1.4}
+.lc{display:grid;gap:7px}.lc>*{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 10px;border-radius:12px;background:#eef4f3;border:2px solid #d5e2e0;box-shadow:none;font-weight:700;text-align:left;font-family:inherit;line-height:1.3;width:100%}
+.lc i{font-style:normal;flex:1}.lc em{font:700 .85em "Baloo 2",sans-serif;margin-left:auto}.lc.chu>*{justify-content:center;padding:6px 2px}.lc.chu em{margin:0}
+.lc .chon{background:var(--ink);border-color:var(--ink);color:#fff}.lc .xanh{background:var(--ok);border-color:var(--ok);color:#fff}.lc .do{background:#c94a42;border-color:#c94a42;color:#fff}.lc .xanh b,.lc .do b,.lc .chon b{background:rgba(255,255,255,.25)}.lc .mo{opacity:.55}.lc button:disabled{opacity:1}.lc button.mo:disabled{opacity:.55}
 /* đồng hồ */
 .tg{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:14px;align-items:center}.tg div{height:18px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 1px 4px rgba(43,61,69,.18)}
 .tg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#59b8a6,#f0c36b);transition:width .25s linear}.tg b{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid #59b8a6;font-size:36px;line-height:1}
