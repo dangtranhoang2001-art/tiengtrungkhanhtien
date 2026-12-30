@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=13">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=15">
 <title>Giáo viên: phòng nghe trực tiếp</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 28px;display:flex;flex-direction:column;gap:18px}
@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px}th,
 </style></head><body>
 <header><div class="logo">汉语<br>加油站</div><div class="sp"><button id="loa" aria-pressed="true">Âm thanh: bật</button> <span class="net" id="net"></span><span id="mang">Chưa mở phòng</span></div></header>
 <main id="than"></main><div id="bao" role="status" hidden></div>
-<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=13"></script>
+<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=15"></script>
 <script>
 {
 const TOIDA = 60, than = $('than'), KEY = 'ntt-gv3';
@@ -49,9 +49,8 @@ function docKey(s) {
     .map(c => c === 'Đ' ? { lo: 2, c: 0 } : c === 'S' ? { lo: 2, c: 1 } : c === '?' ? { lo: 0, c: null } : { lo: 0, c: LETTERS.indexOf(c) });
 }
 // Đề nằm trong thư mục de/, đã khóa bằng mã giáo viên; chỉ mở được khi nhập đúng mã
-let ml = { de: [] }; const daMo = {};
+let mlLoi = false, ml = { de: [] }; const daMo = {};
 const deCua = () => g && g.de != null ? daMo[g.de] : null;
-const tu64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 async function moDe(id, ma) {
   if (daMo[id]) return;
   const f = await fetch('de/' + encodeURIComponent(id) + '.json', { cache: 'no-cache' }); if (!f.ok) throw Error('mang');
@@ -84,13 +83,14 @@ function caiDat() {
   const hg = () => { $('lgiay').hidden = $('nhanh').value === '0'; }; $('nhanh').onchange = hg; hg();
   const xem = () => { $('xem').innerHTML = docKey($('key').value).map((k, i) => k.c == null ? `<span class="tr"><small>Câu ${i+1}</small>?</span>` : `<span class="o${LETTERS[k.c]}"><small>Câu ${i+1}</small>${k.lo === 2 || +$('loai').value === 2 && k.c < 2 ? nhan(2, k.c) : LETTERS[k.c]}</span>`).join(''); };
   const veDe = () => {
-    $('de').innerHTML = '<option value="">Không dùng đề</option>' + ml.de.map(d => d.phan.map((p, j) => `<option value="${esc(d.id)}|${j}">${esc(d.ten)} · ${esc(p.ten)}</option>`).join('')).join('');
-    if (cai.de && [...$('de').options].some(o => o.value === cai.de)) $('de').value = cai.de;
+    $('de').innerHTML = ml.de.map(d => d.phan.map((p, j) => `<option value="${esc(d.id)}|${j}">${esc(d.ten)} · ${esc(p.ten)}</option>`).join('')).join('') + '<option value="">Không dùng đề</option>';
+    if ( [...$('de').options].some(o => o.value === cai.de)) $('de').value = cai.de;
     anDe();
   };
-  const anDe = () => { cai.de = $('de').value; ['lkey', 'xem', 'lloai'].forEach(i => { $(i).hidden = !!cai.de; }); $('lma').hidden = !cai.de || !!kho.get('ntt-ma'); };
+  const anDe = () => { if (ml.de.length) cai.de = $('de').value; ['lkey', 'xem', 'lloai'].forEach(i => { $(i).hidden = !!cai.de; }); $('lma').hidden = !cai.de || !!kho.get('ntt-ma'); };
   $('de').onchange = anDe; veDe();
   $('key').oninput = $('loai').onchange = xem; xem();
+  if (!ml.de.length && !mlLoi) { $('mo').disabled = true; $('mo').textContent = 'Đang tải đề…'; }
   $('mo').onclick = async () => {
     Object.assign(cai, { key: $('key').value, loai: +$('loai').value, nhanh: $('nhanh').value === '1', giay: +$('giay').value }); kho.set('ntt-cai2', cai);
     const [a, b] = (cai.de || '').split('|');
@@ -125,7 +125,7 @@ function tong() {
 function phat() {
   if (!g || !mang) return;
   seq = Math.max(seq + 1, Date.now());
-  const q = cau(), o = { n: seq, v: g.v, ph: g.ph, i: g.i, nhanh: g.nhanh, ps: tong(), kick: g.kick };
+  const q = cau(), o = { n: seq, pb: PB, v: g.v, ph: g.ph, i: g.i, nhanh: g.nhanh, ps: tong(), kick: g.kick };
   if (o.ps.length >= TOIDA) o.day = 1;
   if (q) { o.lo = q.lo; o.so = so(g.i); }
   if (g.ph === 'ask' && g.nhanh && !g.han) o.doi = 1;   // chưa cho bấm
@@ -133,39 +133,31 @@ function phat() {
   if (g.ph === 'reveal') { o.c = q.c; o.an = q.an; }
   if (g.ph === 'lock' && q.c != null) { o.kq = {}; for (const id in q.an) o.kq[id] = q.an[id] === q.c ? 1 : 0; }   // đúng/sai của từng em, chưa lộ đáp án
   const d = deCua();
-  if (d) { o.nd = 1; if (d.q.slice(d.phan[g.phan].tu, d.phan[g.phan].den).some(x => x.tranh)) o.anh = d.tranh.length; }
+  if (d) { o.de = { f: d.hs.f, k: d.hs.k, tu: d.phan[g.phan].tu }; if (g.xemHoi) o.hoi = 1; }   // học sinh tải đề thẳng từ trang web
   mang.gui(kenh(g.ma, 'gv'), o);
 }
 function luu() { g.luc = Date.now(); kho.set(KEY, g); }
-function doi() { luu(); phat(); ve(); }
+let henT = 0;
+function doi() { clearTimeout(henT); henT = 0; luu(); phat(); ve(); }
+function doiGop() { henT ||= setTimeout(doi, 250); }   // nhiều em bấm cùng lúc: gộp lại gửi một lần
 function nhanTin(m) {
   const id = m.id; if (!g || typeof id !== 'string' || !/^[a-z0-9]{5,12}$/.test(id) || g.kick.includes(id)) return;
   if (m.t === 'vao') {
     const ten = String(m.ten || '').trim().slice(0, 20); if (!ten) return;
     const cu = g.ps[id], mau = Math.abs(m.mau | 0) % ICON.length;
-    if (!cu && Object.keys(g.ps).length >= TOIDA) return phat();
-    if (cu && cu.goc === ten && cu.mau === mau) return phat();
+    if (!cu && Object.keys(g.ps).length >= TOIDA) return doiGop();
+    if (cu && cu.goc === ten && cu.mau === mau) return doiGop();
     let t = ten, k = 2; while (Object.entries(g.ps).some(([i, p]) => i !== id && p.ten === t)) t = ten + ' ' + k++;
-    g.ps[id] = { ten: t, goc: ten, mau }; doi();
-  } else if (m.t === 'xin') guiND(m.k === 'anh' ? 'anh' : 'nd');
-  else if (m.t === 'da') {
+    g.ps[id] = { ten: t, goc: ten, mau }; doiGop();
+  } else if (m.t === 'da') {
     const q = cau();
     if (g.ph !== 'ask' || !g.ps[id] || m.v !== g.v || m.i !== g.i || !Number.isInteger(m.a) || m.a < 0 || m.a >= q.lo) return;
     if (q.an[id] === m.a || (g.nhanh && !g.han)) return;
-    q.an[id] = m.a; if (g.nhanh) q.tg[id] = Math.max(0, Math.round((Date.now() - (g.han - g.giay * 1000)) / 100) / 10); doi();
+    q.an[id] = m.a; if (g.nhanh) q.tg[id] = Math.max(0, Math.round((Date.now() - (g.han - g.giay * 1000)) / 100) / 10); doiGop();
   }
 }
-function moCau(i) { g.i = i; g.cs[i] ||= cauThu(i); g.ph = 'ask'; g.han = 0; g.xemNghe = g.xemHoi = false; doi(); daGui.nd = 0; guiND('nd'); }
+function moCau(i) { g.i = i; g.cs[i] ||= cauThu(i); g.ph = 'ask'; g.han = 0; g.xemNghe = false; g.xemHoi = true; doi(); }
 function chot() { g.han = 0; g.ph = 'lock'; doi(); }   // đáp án chỉ hiện khi giáo viên bấm "Hiện đáp án"
-// Nội dung câu hỏi và tranh gửi riêng, chỉ khi máy học sinh chưa có
-const daGui = {};
-function guiND(k) {
-  const d = deCua(), dq = cauDe(); if (!d || !mang || Date.now() - (daGui[k] || 0) < 1200) return; daGui[k] = Date.now();
-  const t = kenh(g.ma, 'gv');
-  if (k === 'anh') (d.tranh || []).forEach((a, i) => mang.gui(t, { loai: 'anh', v: g.v, i, a }));
-  else if (dq && g.ph !== 'lobby') mang.gui(t, { loai: 'nd', v: g.v, i: g.i, hd: dq.hd, t: dq.t, s: dq.s, o: dq.o, tranh: dq.tranh });
-}
-
 function ve() {
   const khoa0 = [g.v, g.ph, g.i].join(); than.classList.toggle('moi', khoa0 !== veCu && g.ph !== 'lock' && g.ph !== 'reveal'); if (khoa0 !== veCu) dietPhao(); const vua = khoa0 !== veCu; veCu = khoa0;
   if (vua && g.ph === 'end') { phao(); keu('het'); }
@@ -178,7 +170,7 @@ function ve() {
   if (g.ph === 'ask') setTimeout(() => g && chayGio(g.han, g.tongGio || 20));
   if (g.ph === 'lobby') {
     const link = new URL('./', location.href).href.replace(/#.*/, '') + '#p' + g.ma, qr = qrcode(0, 'M'); qr.addData(link); qr.make();
-    than.innerHTML = `<div class="hai"><div class="bom"><h2>Mã phòng</h2><div class="so">${g.ma}</div><div class="qr">${qr.createSvgTag({ scalable: true, margin: 1 })}</div><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a><button data-l="chep" data-link="${esc(link)}">Chép link cho học sinh</button></div>
+    than.innerHTML = `<div class="hai"><div class="bom">${deCua() ? `<b>${esc(deCua().ten)} · ${esc(deCua().phan[g.phan].ten)}</b>` : ''}<h2>Mã phòng</h2><div class="so">${g.ma}</div><div class="qr">${qr.createSvgTag({ scalable: true, margin: 1 })}</div><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a><button data-l="chep" data-link="${esc(link)}">Chép link cho học sinh</button></div>
 <div class="bai"><h2>${ps.length} học sinh</h2><ul>${ps.map(p => `<li><button data-kick="${p[0]}" title="Bấm để mời ra khỏi phòng">${hinh(p[2])}<span>${esc(p[1])}</span></button></li>`).join('')}</ul></div></div>
 <div class="row dk"><button class="main" data-l="batdau" ${ps.length ? '' : 'disabled'}>Bắt đầu câu ${so(0)}</button><button data-l="huy">Đóng phòng</button></div>`;
     return;
@@ -228,13 +220,13 @@ than.addEventListener('click', e => {
       mang.dong(); mang = g = null; try { localStorage.removeItem(KEY); } catch {} $('net').className = 'net'; $('mang').textContent = 'Chưa mở phòng'; caiDat();
   }
 });
-setInterval(phat, 2500);
-setInterval(() => { if (!g || g.ph !== 'ask' || !g.han) return; chayGio(g.han, g.tongGio || 20); const s = Math.ceil((g.han - Date.now()) / 1000); if (s !== giayCu && s > 0 && s <= 3) keu('dem'); giayCu = s; if (Date.now() > g.han + 400) chot(); }, 200);
+setInterval(phat, 2000);
+setInterval(() => { if (!g || g.ph !== 'ask' || !g.han) return; chayGio(g.han, g.tongGio || 20); const s = Math.ceil((g.han - Date.now()) / 1000); if (s !== giayCu && s > 0 && s <= 3) keu('dem'); giayCu = s; if (Date.now() > g.han + 900) chot(); }, 200);
 tat = kho.get('ntt-tat') === true;
 const veLoa = () => { $('loa').textContent = 'Âm thanh: ' + (tat ? 'tắt' : 'bật'); $('loa').setAttribute('aria-pressed', !tat); };
 $('loa').onclick = () => { tat = !tat; kho.set('ntt-tat', tat); veLoa(); keu('dem'); }; veLoa();
 caiDat();
 try { localStorage.removeItem('ntt-de'); } catch {}
-fetch('de/muc-luc.json', { cache: 'no-cache' }).then(r => r.json()).then(x => { ml = x; if (!g) caiDat(); }).catch(() => bao('Chưa tải được danh sách đề'));
+fetch('de/muc-luc.json', { cache: 'no-cache' }).then(r => r.json()).then(x => { ml = x; if (!g) caiDat(); }).catch(() => { mlLoi = true; if (!g) caiDat(); bao('Chưa tải được danh sách đề, thầy tải lại trang'); });
 }
 </script></body></html>

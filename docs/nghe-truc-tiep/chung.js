@@ -1,3 +1,4 @@
+const PB = 15;   // đổi số này khi cập nhật: máy học sinh còn bản cũ sẽ tự tải lại
 // Phần dùng chung cho trang giáo viên và trang học sinh: kết nối + vẽ.
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -83,7 +84,8 @@ function buc(ps) {
 // Gửi/nhận qua nhiều máy chủ MQTT công cộng cùng lúc: một máy chủ hỏng thì vẫn chơi được.
 const MAYCHU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
   ? ['ws://localhost:9001']
-  : ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  : ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+const tu64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 function ketNoi(nghe, nhan, trangThai) {
   const cs = MAYCHU.map(u => {
     const c = mqtt.connect(u, { clientId: 'hyjyz' + Math.random().toString(36).slice(2, 12), reconnectPeriod: 3000, connectTimeout: 8000, keepalive: 30 });

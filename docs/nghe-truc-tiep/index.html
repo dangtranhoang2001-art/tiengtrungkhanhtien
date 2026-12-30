@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=13">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=15">
 <title>Nghe và chọn đáp án</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
@@ -34,19 +34,19 @@ form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label
 </form>
 <div id="than" hidden style="display:contents"></div>
 </main>
-<script src="mqtt.min.js"></script><script src="chung.js?v=13"></script>
+<script src="mqtt.min.js"></script><script src="chung.js?v=15"></script>
 <script>
 {
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem('ntt-'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('ntt-'+k, JSON.stringify(v)); } catch {} } };
 let toi = kho.get('toi') || { id: Math.random().toString(36).slice(2, 12), ten: '', mau: Math.floor(Math.random() * ICON.length) };
-let mang, phong, st = null, chon = {}, cho = null, khoa = '', veCu = '', han = 0, nd = null, ndMoi = null, anh = {};
+let mang, phong, st = null, chon = {}, cho = null, khoa = '', veCu = '', han = 0, nd = null, anh = [], goi = null, goiF = '', guiLuc = 0, vaoLuc = 0;
 const than = $('than');
 $('ten').value = toi.ten; $('ma').value = (location.hash.match(/^#p(\d{5})$/) || [])[1] || '';
 const veIcon = () => { $('xes').innerHTML = ICON.map((_, i) => `<button type="button" data-m="${i}" aria-label="Icon ${i+1}" aria-pressed="${i === toi.mau}">${hinh(i)}</button>`).join(''); };
 veIcon();
 $('xes').onclick = e => { const b = e.target.closest('button'); if (b) { toi.mau = +b.dataset.m; veIcon(); } };
-const xinVao = () => mang.gui(kenh(phong, 'hs'), { t: 'vao', id: toi.id, ten: toi.ten, mau: toi.mau });
-const guiDA = () => mang.gui(kenh(phong, 'hs'), { t: 'da', id: toi.id, v: st.v, i: st.i, a: chon[st.i] });
+const xinVao = () => { if (Date.now() - vaoLuc < 1200) return; vaoLuc = Date.now(); mang.gui(kenh(phong, 'hs'), { t: 'vao', id: toi.id, ten: toi.ten, mau: toi.mau }); };
+const guiDA = () => { guiLuc = Date.now(); mang.gui(kenh(phong, 'hs'), { t: 'da', id: toi.id, v: st.v, i: st.i, a: chon[st.i] }); };
 
 $('vao').onsubmit = e => {
   e.preventDefault();
@@ -59,39 +59,43 @@ $('vao').onsubmit = e => {
   mang = ketNoi(kenh(phong, 'gv'), nhanTin, n => { $('net').className = 'net' + (n ? ' on' : ''); if (n) xinVao(); });
   clearTimeout(cho); cho = setTimeout(() => ra('Không tìm thấy phòng này. Em xem lại mã hoặc kiểm tra mạng nhé.'), 14000);
 };
+const nhoPhong = m => { try { m ? sessionStorage.setItem('ntt-phong', m) : sessionStorage.removeItem('ntt-phong'); } catch {} };
 function ra(loi) {
+  nhoPhong('');
   clearTimeout(cho); if (mang) mang.dong(); mang = null; st = null; than.hidden = true; $('vao').hidden = false; $('diem').textContent = ''; $('net').className = 'net';
   const nut = $('vao').querySelector('.main'); nut.disabled = false; nut.textContent = 'Vào phòng'; $('loi').textContent = loi;
 }
+// Đề tải một lần từ trang web ngay khi vào phòng, sau đó chuyển câu là hiện liền
 const chuoi = x => x == null || typeof x === 'string';
-function nhanND(o) {
-  if (!st || o.v !== st.v) return;
-  if (o.loai === 'anh') { if (Number.isInteger(o.i) && o.i >= 0 && o.i < 6 && !anh[o.i] && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(o.a)) anh[o.i] = o.a; }
-  else if (Array.isArray(o.o) && o.o.length < 7 && o.o.every(x => typeof x === 'string') && chuoi(o.hd) && chuoi(o.t) && chuoi(o.s)) ndMoi = o;
-  capND(); const p = st.ps.find(x => x[0] === toi.id); if (p) ve(p);
+async function taiDe(d) {
+  if (goiF === d.f || !/^[a-z0-9-]{1,60}$/.test(d.f)) return; goiF = d.f; goi = null;
+  try {
+    const j = await (await fetch('de/' + d.f + '.json')).json(), k = await crypto.subtle.importKey('raw', tu64(d.k), 'AES-GCM', false, ['decrypt']);
+    const x = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: tu64(j.iv) }, k, tu64(j.d))));
+    if (!x.q.every(q => Array.isArray(q.o) && q.o.every(y => typeof y === 'string') && [q.hd, q.t, q.s, q.h].every(chuoi))) throw 0;
+    goi = x; anh = (x.tranh || []).filter(y => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(y));
+    capND(); const p = st && st.ps.find(y => y[0] === toi.id); if (p) ve(p);
+  } catch { setTimeout(() => { goiF = ''; if (st && st.de) taiDe(st.de); }, 2000); }
 }
-function capND() { nd = st.nd && ndMoi && ndMoi.v === st.v && ndMoi.i === st.i ? ndMoi : null; }
-const xin = k => mang.gui(kenh(phong, 'hs'), { t: 'xin', id: toi.id, k });
+function capND() { const q = st && st.de && goi && goiF === st.de.f ? goi.q[st.de.tu + st.i] : null; nd = q ? { ...q, s: q.s || (st.hoi ? q.h : '') } : null; }
 function nhanTin(o) {
-  if (o.loai) return nhanND(o);
   if (!mang || !Array.isArray(o.ps) || (st && o.n <= st.n)) return;
   if ((o.kick || []).includes(toi.id)) return ra('Giáo viên đã mời em ra khỏi phòng.');
-  if (st && st.v !== o.v) { chon = {}; anh = {}; ndMoi = null; }
-  st = o;
+  if (st && st.v !== o.v) chon = {};
+  if (o.pb > PB) { let l = 0; try { l = +sessionStorage.getItem('ntt-pb'); sessionStorage.setItem('ntt-pb', o.pb); } catch { l = o.pb; } if (l < o.pb) { location.reload(); return; } }
+  st = o; if (o.de) taiDe(o.de);
   const p = o.ps.find(x => x[0] === toi.id);
   if (!p) { if (o.day) return ra('Phòng đã đủ người.'); xinVao(); return; }
   capND();
-  if (o.anh && Object.keys(anh).length < o.anh) xin('anh');
-  if (o.nd && !nd && ['ask', 'lock', 'reveal'].includes(o.ph)) xin('nd');
-  clearTimeout(cho); $('vao').hidden = true; than.hidden = false;
+  clearTimeout(cho); nhoPhong(phong); $('vao').hidden = true; than.hidden = false;
   $('ten0').textContent = p[1]; $('diem').textContent = p[3] + ' điểm';
   han = o.con == null ? 0 : Date.now() + o.con;
   if (o.ph === 'ask' && chon[o.i] == null && p[4] !== 0) chon[o.i] = p[4] - 1;          // tải lại trang: lấy lại lựa chọn cũ
-  if (o.ph === 'ask' && chon[o.i] != null && p[4] !== chon[o.i] + 1) guiDA();           // tin bị rớt: gửi lại
+  if (o.ph === 'ask' && chon[o.i] != null && p[4] !== chon[o.i] + 1 && Date.now() - guiLuc > 1500) guiDA();           // tin bị rớt: gửi lại
   ve(p);
 }
 function ve(p) {
-  const k = [st.v, st.ph, st.i, st.lo, st.c, st.doi, chon[st.i], !!nd, nd && nd.tranh ? Object.keys(anh).length : '', st.kq && st.kq[toi.id], st.ph === 'reveal' ? p[5] : '', st.ph === 'lobby' ? st.ps.length : '', st.ph === 'board' || st.ph === 'end' ? st.ps.map(x => x[3]).join() : ''].join('|');
+  const k = [st.v, st.ph, st.i, st.lo, st.c, st.doi, chon[st.i], !!nd, st.hoi, st.kq && st.kq[toi.id], st.ph === 'reveal' ? p[5] : '', st.ph === 'lobby' ? st.ps.length : '', st.ph === 'board' || st.ph === 'end' ? st.ps.map(x => x[3]).join() : ''].join('|');
   if (k === khoa) return; khoa = k;
   const m = [st.v, st.ph, st.i, st.doi].join(), vua = m !== veCu; veCu = m; than.className = vua && st.ph !== 'lock' && st.ph !== 'reveal' ? 'moi' : ''; if (vua) dietPhao();
   if (vua && (st.ph === 'end')) phao();
@@ -118,5 +122,7 @@ than.onclick = e => {
 };
 setInterval(() => st && chayGio(han, st.tg || 20), 200);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && mang && phong) xinVao(); });
+// tải lại trang giữa chừng: tự vào lại phòng cũ
+{ let m = ''; try { m = sessionStorage.getItem('ntt-phong') || ''; } catch {} if (m && toi.ten && (!$('ma').value || $('ma').value === m)) { $('ma').value = m; $('vao').requestSubmit(); } }
 }
 </script></body></html>
