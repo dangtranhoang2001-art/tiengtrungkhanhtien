@@ -27,7 +27,7 @@ function veDuong(el, ps, me, toiDa) {
 // Gửi/nhận qua nhiều máy chủ MQTT công cộng cùng lúc: một máy chủ hỏng thì vẫn chơi được.
 const MAYCHU = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
   ? ['ws://localhost:9001']
-  : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+  : ['wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 function ketNoi(nghe, nhan, trangThai) {
   const cs = MAYCHU.map(u => {
     const c = mqtt.connect(u, { clientId: 'hyjyz' + Math.random().toString(36).slice(2, 12), reconnectPeriod: 3000, connectTimeout: 8000, keepalive: 30 });

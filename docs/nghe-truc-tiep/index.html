@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=2">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=3">
 <title>Nghe và chọn đáp án</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
@@ -25,7 +25,7 @@ form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label
 </form>
 <div id="than" hidden style="display:contents"></div>
 </main>
-<script src="mqtt.min.js"></script><script src="chung.js?v=2"></script>
+<script src="mqtt.min.js"></script><script src="chung.js?v=3"></script>
 <script>
 {
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem('ntt-'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('ntt-'+k, JSON.stringify(v)); } catch {} } };
