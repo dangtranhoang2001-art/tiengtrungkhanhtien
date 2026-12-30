@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=11">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=13">
 <title>Giáo viên: phòng nghe trực tiếp</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 28px;display:flex;flex-direction:column;gap:18px}
@@ -18,7 +18,7 @@ body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;
 #cot{display:grid;gap:14px;flex:1;min-height:300px}#cot.l2{grid-template-columns:1fr 1fr}#cot.l3{grid-template-columns:repeat(3,1fr)}#cot.l4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:700px){#cot.l3,#cot.l4{grid-template-columns:1fr 1fr}}
 #cot .opt{flex-direction:column;padding:16px 10px;justify-content:center;width:100%;height:100%}#cot.l2 .opt>span{font-size:clamp(32px,6vw,64px)}#cot .opt em{font:600 17px/1.35 "Baloo 2",sans-serif;overflow-wrap:anywhere}#cot .opt strong{font-size:26px}
-.de{display:grid;gap:10px;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:500}.de p{font-size:clamp(20px,2.3vw,28px);line-height:1.6;white-space:pre-line}.de .s{font-size:clamp(28px,3.6vw,44px);line-height:1.4;font-weight:700}
+.de{display:grid;gap:10px;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:500}.de p{font-size:clamp(20px,2.3vw,28px);line-height:1.6;white-space:pre-line}.de .hd{font-size:clamp(19px,2vw,25px);font-weight:700;color:var(--tr)}.de .s{font-size:clamp(28px,3.6vw,44px);line-height:1.4;font-weight:700}
 #cot.co{min-height:0}#cot.co.l6{grid-template-columns:repeat(3,1fr)}#cot.co.dai{grid-template-columns:1fr 1fr}
 #cot.co .opt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;padding:14px 18px;text-align:left;align-content:center;font-size:clamp(26px,2.9vw,38px);min-height:96px}
 #cot.co .opt>span{font-size:inherit}#cot.co .opt>i{font:700 .9em/1.35 "Noto Sans SC","Microsoft YaHei",sans-serif}#cot.co.dai .opt>i{font-size:.75em}#cot.co .opt strong,#cot.co .opt em{grid-column:1/-1}#cot.co .opt strong{font-size:20px}
@@ -35,7 +35,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px}th,
 </style></head><body>
 <header><div class="logo">汉语<br>加油站</div><div class="sp"><button id="loa" aria-pressed="true">Âm thanh: bật</button> <span class="net" id="net"></span><span id="mang">Chưa mở phòng</span></div></header>
 <main id="than"></main><div id="bao" role="status" hidden></div>
-<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=11"></script>
+<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=13"></script>
 <script>
 {
 const TOIDA = 60, than = $('than'), KEY = 'ntt-gv2';
@@ -55,7 +55,7 @@ const cauDe = () => { const d = deCua(); return d && d.q[d.phan[g.phan].tu + g.i
 const so = i => { const d = deCua(), q = d && d.q[d.phan[g.phan].tu + i]; return q ? q.n : i + 1; };
 function docDe(s) {
   const d = JSON.parse(s), chu = x => x == null || typeof x === 'string';
-  const ok = d.loai === 'nghe-truc-tiep' && typeof d.ten === 'string' && Array.isArray(d.q) && d.q.length && d.q.every(q => Array.isArray(q.o) && q.o.length > 1 && q.o.length < 7 && q.o.every(chu) && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length && chu(q.t) && chu(q.s) && chu(q.nghe))
+  const ok = d.loai === 'nghe-truc-tiep' && typeof d.ten === 'string' && Array.isArray(d.q) && d.q.length && d.q.every(q => Array.isArray(q.o) && q.o.length > 1 && q.o.length < 7 && q.o.every(chu) && Number.isInteger(q.c) && q.c >= 0 && q.c < q.o.length && chu(q.t) && chu(q.s) && chu(q.hd) && chu(q.nghe))
     && (d.tranh || []).every(x => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x)) && Array.isArray(d.phan) && d.phan.every(p => p.tu >= 0 && p.den <= d.q.length && p.tu < p.den);
   if (!ok) throw 0; return d;
 }
@@ -120,6 +120,9 @@ function phat() {
   if (g.ph === 'ask' && g.nhanh && !g.han) o.doi = 1;   // chưa cho bấm
   if (g.ph === 'ask' && g.han) { o.con = Math.max(0, g.han - Date.now()); o.tg = g.tongGio; }
   if (g.ph === 'reveal') { o.c = q.c; o.an = q.an; }
+  if (g.ph === 'lock' && q.c != null) { o.kq = {}; for (const id in q.an) o.kq[id] = q.an[id] === q.c ? 1 : 0; }   // đúng/sai của từng em, chưa lộ đáp án
+  const d = deCua();
+  if (d) { o.nd = 1; if (d.q.slice(d.phan[g.phan].tu, d.phan[g.phan].den).some(x => x.tranh)) o.anh = d.tranh.length; }
   mang.gui(kenh(g.ma, 'gv'), o);
 }
 function luu() { g.luc = Date.now(); kho.set(KEY, g); }
@@ -133,20 +136,30 @@ function nhanTin(m) {
     if (cu && cu.goc === ten && cu.mau === mau) return phat();
     let t = ten, k = 2; while (Object.entries(g.ps).some(([i, p]) => i !== id && p.ten === t)) t = ten + ' ' + k++;
     g.ps[id] = { ten: t, goc: ten, mau }; doi();
-  } else if (m.t === 'da') {
+  } else if (m.t === 'xin') guiND(m.k === 'anh' ? 'anh' : 'nd');
+  else if (m.t === 'da') {
     const q = cau();
     if (g.ph !== 'ask' || !g.ps[id] || m.v !== g.v || m.i !== g.i || !Number.isInteger(m.a) || m.a < 0 || m.a >= q.lo) return;
     if (q.an[id] === m.a || (g.nhanh && !g.han)) return;
     q.an[id] = m.a; if (g.nhanh) q.tg[id] = Math.max(0, Math.round((Date.now() - (g.han - g.giay * 1000)) / 100) / 10); doi();
   }
 }
-function moCau(i) { g.i = i; g.cs[i] ||= cauThu(i); g.ph = 'ask'; g.han = 0; g.xemNghe = false; doi(); }
-function chot() { g.han = 0; const q = cau(); if (q.c == null) g.ph = 'lock'; else { q.xong = true; g.ph = 'reveal'; } doi(); }
+function moCau(i) { g.i = i; g.cs[i] ||= cauThu(i); g.ph = 'ask'; g.han = 0; g.xemNghe = g.xemHoi = false; doi(); daGui.nd = 0; guiND('nd'); }
+function chot() { g.han = 0; g.ph = 'lock'; doi(); }   // đáp án chỉ hiện khi giáo viên bấm "Hiện đáp án"
+// Nội dung câu hỏi và tranh gửi riêng, chỉ khi máy học sinh chưa có
+const daGui = {};
+function guiND(k) {
+  const d = deCua(), dq = cauDe(); if (!d || !mang || Date.now() - (daGui[k] || 0) < 1200) return; daGui[k] = Date.now();
+  const t = kenh(g.ma, 'gv');
+  if (k === 'anh') (d.tranh || []).forEach((a, i) => mang.gui(t, { loai: 'anh', v: g.v, i, a }));
+  else if (dq && g.ph !== 'lobby') mang.gui(t, { loai: 'nd', v: g.v, i: g.i, hd: dq.hd, t: dq.t, s: dq.s, o: dq.o, tranh: dq.tranh });
+}
 
 function ve() {
-  const khoa0 = [g.v, g.ph, g.i].join(); than.classList.toggle('moi', khoa0 !== veCu); const vua = khoa0 !== veCu; veCu = khoa0;
+  const khoa0 = [g.v, g.ph, g.i].join(); than.classList.toggle('moi', khoa0 !== veCu && g.ph !== 'lock' && g.ph !== 'reveal'); if (khoa0 !== veCu) dietPhao(); const vua = khoa0 !== veCu; veCu = khoa0;
   if (vua && g.ph === 'end') { phao(); keu('het'); }
   if (vua && g.ph === 'ask') keu('cau');
+  if (vua && g.ph === 'lock') keu('chuong');
   if (vua && g.ph === 'reveal') keu('dung');
   const q = cau(), ps = tong(), ten = id => esc(g.ps[id].ten);
   const cuoi = g.key.length && g.i + 1 >= g.key.length;
@@ -165,14 +178,15 @@ function ve() {
 <div class="row dk" ${het ? 'style="position:static"' : ""}>${het ? '<button class="main" data-l="lai">Chơi lượt mới, giữ học sinh</button><button data-l="chepkq">Chép kết quả</button><button data-l="huy">Đóng phòng</button>' : nutTiep}</div>`;
     veDuong($('dg'), het ? ps.map(p => [...p.slice(0, 5), 0]) : ps, null, het ? TOIDA : 10, vua && !het) && setTimeout(() => keu('hang'), 900); return;
   }
-  const da = Object.keys(q.an).filter(id => g.ps[id]).length, mo = g.ph === 'reveal', khoa = g.ph === 'lock', dq = cauDe(), dt = dq && deCua().tranh || [];
+  const da = Object.keys(q.an).filter(id => g.ps[id]).length, mo = g.ph === 'reveal', het = g.ph === 'lock', khoa = het && q.c == null, dq = cauDe(), dt = dq && deCua().tranh || [];
+  const hoi = dq && !dq.s && (/问：(.*)$/.exec(dq.nghe || '') || [])[1];
   const dai = dq && !dq.tranh && dq.o.some(x => x.length > 9);
-  than.innerHTML = `<div class="dau"><h1>Câu ${so(g.i)}${g.key.length && !dq ? ' / ' + Math.max(g.key.length, g.i + 1) : ''}</h1><b class="${mo ? 'da' : ''}">${mo ? 'Đáp án: ' + nhan(q.lo, q.c) : khoa ? 'Bấm vào đáp án đúng' : g.nhanh && !g.han ? '' : `Đã trả lời ${da}/${ps.length}`}</b></div>${g.ph === 'ask' ? dongHo : ''}
-${dq && (dq.t || dq.s) ? `<div class="de">${dq.t ? `<p>${esc(dq.t)}</p>` : ''}${dq.s ? `<p class="s">${esc(dq.s)}</p>` : ''}</div>` : ''}${mo && dq && dq.nghe && g.xemNghe ? `<div id="nghe">${esc(dq.nghe)}</div>` : ''}<div id="cot" class="l${q.lo}${dq ? ' co' : ''}${dai && q.lo > 3 ? ' dai' : ''}">${Array.from({ length: q.lo }, (_, i) => { const n = Object.keys(q.an).filter(id => q.an[id] === i && g.ps[id]); const tag = khoa || mo ? 'button' : 'div';
+  than.innerHTML = `<div class="dau"><h1>Câu ${so(g.i)}${g.key.length && !dq ? ' / ' + Math.max(g.key.length, g.i + 1) : ''}</h1><b class="${mo ? 'da' : ''}">${mo ? 'Đáp án: ' + nhan(q.lo, q.c) : khoa ? 'Bấm vào đáp án đúng' : het ? 'Hết giờ' : g.nhanh && !g.han ? '' : `Đã trả lời ${da}/${ps.length}`}</b></div>${g.ph === 'ask' ? dongHo : ''}
+${dq && (dq.hd || dq.t || dq.s) ? `<div class="de">${dq.hd ? `<p class="hd">${esc(dq.hd)}</p>` : ''}${hoi && g.xemHoi ? `<p class="s">${esc(hoi)}</p>` : ''}${dq.t ? `<p>${esc(dq.t)}</p>` : ''}${dq.s ? `<p class="s">${esc(dq.s)}</p>` : ''}</div>` : ''}${mo && dq && dq.nghe && g.xemNghe ? `<div id="nghe">${esc(dq.nghe)}</div>` : ''}<div id="cot" class="l${q.lo}${dq ? ' co' : ''}${dai && q.lo > 3 ? ' dai' : ''}">${Array.from({ length: q.lo }, (_, i) => { const n = Object.keys(q.an).filter(id => q.an[id] === i && g.ps[id]); const tag = khoa || mo ? 'button' : 'div';
     return `<${tag} class="opt o${LETTERS[i]}${mo ? i === q.c ? ' dg' : ' mo' : ''}" ${khoa || mo ? `data-c="${i}"` : ''}><span>${nhan(q.lo, i)}</span>${dq && q.lo > 2 ? dq.tranh ? `<img src="${dt[i]}" alt="Tranh ${LETTERS[i]}">` : `<i>${esc(dq.o[i])}</i>` : ''}${khoa || mo ? `<strong>${n.length} bạn</strong>` : ''}${mo ? `<em>${n.map(id => ten(id) + (g.nhanh && i === q.c ? ' ' + String(q.tg[id]).replace('.', ',') + 's' : '')).join(', ')}</em>` : ''}</${tag}>`; }).join('')}</div>
 ${mo ? '' : `<div class="chips">${ps.map(p => `<span class="${p[4] ? 'r' : ''}">${esc(p[1])}</span>`).join('')}</div>`}
-<div class="row dk">${g.ph === 'ask' ? `${!g.nhanh ? '<button class="main" data-l="chot">Chốt đáp án</button><button data-l="dem" data-s="10">Đếm 10 giây</button><button data-l="dem" data-s="20">Đếm 20 giây</button>' : g.han ? '<button class="main" data-l="chot">Chốt sớm</button>' : `<button class="main" data-l="dem" data-s="${g.giay}">Bắt đầu tính giờ (${g.giay} giây)</button>`}<div class="seg" ${dq ? 'hidden' : ''} aria-label="Kiểu câu">${[[4, 'ABCD'], [3, 'ABC'], [2, 'Đúng/Sai']].map(([v, t]) => `<button data-loai="${v}" aria-pressed="${q.lo === v}" ${da ? 'disabled' : ''}>${t}</button>`).join('')}</div>`
-    : khoa ? '<button data-l="molai">Cho chọn lại</button>' : `${dq && dq.nghe ? `<button data-l="nghe">${g.xemNghe ? 'Ẩn lời nghe' : 'Lời nghe'}</button>` : ''}<button class="dark" data-l="bxh">Bảng xếp hạng</button>${nutTiep}`}</div>`;
+<div class="row dk">${hoi && !mo ? `<button data-l="hoi">${g.xemHoi ? 'Ẩn câu hỏi' : 'Hiện câu hỏi'}</button>` : ''}${g.ph === 'ask' ? `${!g.nhanh ? '<button class="main" data-l="chot">Chốt đáp án</button><button data-l="dem" data-s="10">Đếm 10 giây</button><button data-l="dem" data-s="20">Đếm 20 giây</button>' : g.han ? '<button class="main" data-l="chot">Chốt sớm</button>' : `<button class="main" data-l="dem" data-s="${g.giay}">Bắt đầu tính giờ (${g.giay} giây)</button>`}<div class="seg" ${dq ? 'hidden' : ''} aria-label="Kiểu câu">${[[4, 'ABCD'], [3, 'ABC'], [2, 'Đúng/Sai']].map(([v, t]) => `<button data-loai="${v}" aria-pressed="${q.lo === v}" ${da ? 'disabled' : ''}>${t}</button>`).join('')}</div>`
+    : khoa ? '<button data-l="molai">Cho chọn lại</button>' : het ? '<button class="main" data-l="hien">Hiện đáp án</button>' : `${dq && dq.nghe ? `<button data-l="nghe">${g.xemNghe ? 'Ẩn lời nghe' : 'Lời nghe'}</button>` : ''}<button class="dark" data-l="bxh">Bảng xếp hạng</button>${nutTiep}`}</div>`;
 }
 function hangKQ(ps) { const cs = g.cs.filter(q => q.xong); return { cs, r: xepHang(ps).map(({ h, p }) => ({ h, p, d: cs.filter(q => q.an[p[0]] === q.c).length })) }; }
 function bang(ps) {
@@ -191,6 +205,8 @@ than.addEventListener('click', e => {
     case 'chot': chot(); break;
     case 'dem': g.tongGio = +d.s; g.han = Date.now() + d.s * 1000; doi(); break;
     case 'nghe': g.xemNghe = !g.xemNghe; doi(); break;
+    case 'hien': q.xong = true; g.ph = 'reveal'; doi(); break;
+    case 'hoi': g.xemHoi = !g.xemHoi; doi(); break;
     case 'molai': g.ph = 'ask'; doi(); break;
     case 'bxh': g.ph = 'board'; doi(); break;
     case 'tiep': moCau(g.i + 1); break;

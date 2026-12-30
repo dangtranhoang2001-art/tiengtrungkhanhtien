@@ -53,6 +53,7 @@ const TIENG = {   // giai điệu ngũ cung
   cau: () => [523, 659, 784, 1047].forEach((f, i) => not(f, i * .11, i === 3 ? .7 : .3)),
   dem: () => not(880, 0, .12, .09, 'sine'),
   dung: () => { [784, 1047].forEach((f, i) => not(f, i * .13, .5)); not(1319, .26, .8, .1, 'sine'); },
+  chuong: () => { not(392, 0, .9, .14, 'sine'); not(523, .02, .9, .07, 'sine'); },
   hang: () => { not(260, 0, .7, .07, 'sine', 900); [587, 784, 880, 1175].forEach((f, i) => not(f, .25 + i * .13, .28, .1)); },
   het: () => [523, 659, 784, 659, 784, 1047].forEach((f, i) => not(f, i * .15, i === 5 ? 1.2 : .32))
 };
@@ -61,6 +62,7 @@ function keu(t) {
   try { am ||= new (window.AudioContext || window.webkitAudioContext)(); if (am.state === 'suspended') am.resume(); TIENG[t](); } catch {}
 }
 
+const dietPhao = () => document.querySelectorAll('.phao').forEach(x => x.remove());
 function phao() {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   const d = document.createElement('div'), m = ['#e58f7b', '#f0c36b', '#59b8a6', '#7fa9d6', '#b49ad8', '#e59ab0']; d.className = 'phao';
