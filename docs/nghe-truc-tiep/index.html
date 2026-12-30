@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=9">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=11">
 <title>Nghe và chọn đáp án</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
@@ -25,7 +25,7 @@ form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label
 </form>
 <div id="than" hidden style="display:contents"></div>
 </main>
-<script src="mqtt.min.js"></script><script src="chung.js?v=9"></script>
+<script src="mqtt.min.js"></script><script src="chung.js?v=11"></script>
 <script>
 {
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem('ntt-'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('ntt-'+k, JSON.stringify(v)); } catch {} } };
@@ -85,7 +85,7 @@ function ve(p) {
   } else {
     const h = xepHang(st.ps).find(x => x.p[0] === toi.id).h;
     than.innerHTML = `<div class="to">${hinh(p[2])}<h2>${st.ph === 'end' ? 'Kết quả: hạng ' : 'Em đang hạng '}${h}</h2><p>${p[3]} điểm, trong ${st.ps.length} bạn</p></div><div class="road" id="dg"></div>`;
-    veDuong($('dg'), st.ps, toi.id, 8);
+    veDuong($('dg'), st.ph === 'end' ? st.ps.map(x => [...x.slice(0, 5), 0]) : st.ps, toi.id, 8, st.ph === 'board');
   }
 }
 than.onclick = e => {

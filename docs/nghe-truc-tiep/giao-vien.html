@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=9">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=11">
 <title>Giáo viên: phòng nghe trực tiếp</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 28px;display:flex;flex-direction:column;gap:18px}
@@ -14,6 +14,7 @@ body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;
 .bai{background:var(--road);color:#fff;border-radius:20px;padding:20px;display:grid;gap:14px;align-content:start}.bai ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
 .bai li button{width:100%;display:flex;align-items:center;gap:8px;background:#6d7d79;color:#fff;padding:6px 10px;text-align:left}.bai .ic{width:38px;height:38px;font-size:25px}.bai li span:not(.ic){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dau{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}.dau b{font-size:26px}.dau .da{background:var(--ok);color:#fff;border-radius:99px;padding:4px 24px;font-size:32px}
+#loa{min-height:40px;padding:4px 14px;background:rgba(255,255,255,.16);color:#fff;box-shadow:none;margin-right:12px;font-size:15px}
 #cot{display:grid;gap:14px;flex:1;min-height:300px}#cot.l2{grid-template-columns:1fr 1fr}#cot.l3{grid-template-columns:repeat(3,1fr)}#cot.l4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:700px){#cot.l3,#cot.l4{grid-template-columns:1fr 1fr}}
 #cot .opt{flex-direction:column;padding:16px 10px;justify-content:center;width:100%;height:100%}#cot.l2 .opt>span{font-size:clamp(32px,6vw,64px)}#cot .opt em{font:600 17px/1.35 "Baloo 2",sans-serif;overflow-wrap:anywhere}#cot .opt strong{font-size:26px}
@@ -27,19 +28,19 @@ body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;
 #nghe{background:#fff;border-radius:14px;padding:14px 20px;white-space:pre-line;font:500 clamp(20px,2.2vw,26px)/1.6 "Noto Sans SC","Microsoft YaHei",sans-serif}
 #cot .mo{background:#7f9093}#cot .dg{background:var(--ok);outline:7px solid #fff;animation:nay .7s;position:relative}#cot .dg::after{content:"✓";position:absolute;top:-16px;right:-8px;width:54px;height:54px;border-radius:50%;background:#fff;color:var(--ok);display:grid;place-content:center;font-size:36px;box-shadow:0 3px 10px rgba(43,61,69,.25)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}.chips span{background:#fff;border-radius:99px;padding:4px 14px;font-weight:600}.chips .r{background:var(--ink);color:#fff}
-.dk{position:sticky;bottom:0;z-index:3;border-radius:16px 16px 0 0;background:rgba(234,243,242,.88);padding:10px 0;justify-content:center}
+.dk{position:sticky;bottom:0;z-index:3;padding:10px 0;justify-content:center}
 .seg{display:flex;gap:6px}.seg button{border:2px solid var(--ink);padding:6px 14px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 #bao{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 20px;font-weight:600;z-index:9}
 table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px}th,td{padding:8px 10px;text-align:center;border-bottom:1px solid #dfe6e2}td:nth-child(2),th:nth-child(2){text-align:left;white-space:nowrap}.cu{overflow-x:auto}.cu .x{color:var(--red);font-weight:700}.cu .v{color:var(--ok);font-weight:700}
 </style></head><body>
-<header><div class="logo">汉语<br>加油站</div><div class="sp"><span class="net" id="net"></span><span id="mang">Chưa mở phòng</span></div></header>
+<header><div class="logo">汉语<br>加油站</div><div class="sp"><button id="loa" aria-pressed="true">Âm thanh: bật</button> <span class="net" id="net"></span><span id="mang">Chưa mở phòng</span></div></header>
 <main id="than"></main><div id="bao" role="status" hidden></div>
-<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=9"></script>
+<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=11"></script>
 <script>
 {
 const TOIDA = 60, than = $('than'), KEY = 'ntt-gv2';
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-let veCu = '', g = null, mang, seq = 0, baoT;
+let giayCu = 0, veCu = '', g = null, mang, seq = 0, baoT;
 const cai = Object.assign({ loai: 4, key: '', nhanh: true, giay: 20 }, kho.get('ntt-cai2'));
 const bao = s => { $('bao').textContent = s; $('bao').hidden = false; clearTimeout(baoT); baoT = setTimeout(() => $('bao').hidden = true, 3500); };
 // Đáp án: "ABCĐS", "1B 2C 3A", "1-B, 2-C", "?" = chưa có
@@ -144,7 +145,9 @@ function chot() { g.han = 0; const q = cau(); if (q.c == null) g.ph = 'lock'; el
 
 function ve() {
   const khoa0 = [g.v, g.ph, g.i].join(); than.classList.toggle('moi', khoa0 !== veCu); const vua = khoa0 !== veCu; veCu = khoa0;
-  if (vua && g.ph === 'end') phao();
+  if (vua && g.ph === 'end') { phao(); keu('het'); }
+  if (vua && g.ph === 'ask') keu('cau');
+  if (vua && g.ph === 'reveal') keu('dung');
   const q = cau(), ps = tong(), ten = id => esc(g.ps[id].ten);
   const cuoi = g.key.length && g.i + 1 >= g.key.length;
   const nutTiep = `<button class="${cuoi ? 'dark' : 'main'}" data-l="tiep" ${g.de && cuoi ? 'hidden' : ''}>Câu ${so(g.i + 1)}</button><button class="${cuoi ? 'main' : 'dark'}" data-l="het">Kết thúc</button>`;
@@ -159,8 +162,8 @@ function ve() {
   if (g.ph === 'board' || g.ph === 'end') {
     const het = g.ph === 'end';
     than.innerHTML = `<div class="dau"><h1>${het ? 'Kết quả chung cuộc' : 'Bảng xếp hạng'}</h1><b>${het ? '' : 'Sau câu ' + so(g.i)}</b></div>${het ? buc(ps) : ''}<div class="road" id="dg"></div>${het ? bang(ps) : ''}
-<div class="row dk">${het ? '<button class="main" data-l="lai">Chơi lượt mới, giữ học sinh</button><button data-l="chepkq">Chép kết quả</button><button data-l="huy">Đóng phòng</button>' : nutTiep}</div>`;
-    veDuong($('dg'), het ? ps.map(p => [...p.slice(0, 5), 0]) : ps, null, het ? TOIDA : 10); return;
+<div class="row dk" ${het ? 'style="position:static"' : ""}>${het ? '<button class="main" data-l="lai">Chơi lượt mới, giữ học sinh</button><button data-l="chepkq">Chép kết quả</button><button data-l="huy">Đóng phòng</button>' : nutTiep}</div>`;
+    veDuong($('dg'), het ? ps.map(p => [...p.slice(0, 5), 0]) : ps, null, het ? TOIDA : 10, vua && !het) && setTimeout(() => keu('hang'), 900); return;
   }
   const da = Object.keys(q.an).filter(id => g.ps[id]).length, mo = g.ph === 'reveal', khoa = g.ph === 'lock', dq = cauDe(), dt = dq && deCua().tranh || [];
   const dai = dq && !dq.tranh && dq.o.some(x => x.length > 9);
@@ -199,7 +202,10 @@ than.addEventListener('click', e => {
   }
 });
 setInterval(phat, 2500);
-setInterval(() => { if (!g || g.ph !== 'ask' || !g.han) return; chayGio(g.han, g.tongGio || 20); if (Date.now() > g.han + 400) chot(); }, 200);
+setInterval(() => { if (!g || g.ph !== 'ask' || !g.han) return; chayGio(g.han, g.tongGio || 20); const s = Math.ceil((g.han - Date.now()) / 1000); if (s !== giayCu && s > 0 && s <= 3) keu('dem'); giayCu = s; if (Date.now() > g.han + 400) chot(); }, 200);
+tat = kho.get('ntt-tat') === true;
+const veLoa = () => { $('loa').textContent = 'Âm thanh: ' + (tat ? 'tắt' : 'bật'); $('loa').setAttribute('aria-pressed', !tat); };
+$('loa').onclick = () => { tat = !tat; kho.set('ntt-tat', tat); veLoa(); keu('dem'); }; veLoa();
 caiDat();
 }
 </script></body></html>

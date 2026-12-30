@@ -12,16 +12,53 @@ function xepHang(ps) {
   let h = 0;
   return s.map((p, i) => { if (!i || p[3] !== s[i - 1][3]) h = i + 1; return { h, p }; });
 }
-function veDuong(el, ps, me, toiDa) {
-  const r = xepHang(ps), max = Math.max(1, ...ps.map(p => p[3]));
-  let ds = r.slice(0, toiDa);
-  const m = r.find(x => x.p[0] === me);
+// dong = true: bắt đầu từ thứ hạng trước câu này rồi chạy sang thứ hạng mới. Trả về true nếu có bạn đổi hạng.
+function veDuong(el, ps, me, toiDa, dong) {
+  const moi = xepHang(ps), cu = xepHang(ps.map(p => [p[0], p[1], p[2], p[3] - p[5]]));
+  const max = Math.max(1, ...ps.map(p => p[3])), maxCu = Math.max(1, ...cu.map(x => x.p[3]));
+  let ds = moi.slice(0, toiDa);
+  const m = moi.find(x => x.p[0] === me);
   if (m && !ds.includes(m)) ds = [...ds, m];
-  el.innerHTML = ds.map(({ h, p }) => `<div class="lane${p[0] === me ? ' me' : ''}"><b>${h}</b><div class="trk"><div class="car" data-x="${p[3] / max}">${hinh(p[2])}<span>${esc(p[1])}${p[5] ? ' +' + p[5] : ''}</span></div></div><div class="sc">${p[3]}</div></div>`).join('');
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const xs = [...el.querySelectorAll('.car')], rong = Math.max(0, ...xs.map(c => c.offsetWidth));  // cùng điểm thì icon thẳng hàng
-    xs.forEach(c => { c.style.left = Math.max(0, (c.parentNode.clientWidth - rong) * c.dataset.x) + 'px'; });
-  }));
+  const o = ds.map(({ h, p }, i) => { const k = cu.findIndex(x => x.p[0] === p[0]), c = cu[k]; return { h, p, i, k: Math.min(k, ds.length), hc: c.h, dc: c.p[3], len: k - moi.findIndex(x => x.p[0] === p[0]) }; });
+  const mui = x => !p0(ps) && x.len ? `<small class="${x.len > 0 ? 'len' : 'xuong'}">${x.len > 0 ? '▲' : '▼'}${Math.abs(x.len)}</small>` : '';
+  el.innerHTML = o.map(x => `<div class="lane${x.p[0] === me ? ' me' : ''}"><b>${dong ? x.hc : x.h}</b><div class="trk"><div class="car">${hinh(x.p[2])}<span>${esc(x.p[1])}${x.p[5] ? ' +' + x.p[5] : ''}${mui(x)}</span></div></div><div class="sc">${dong ? x.dc : x.p[3]}</div></div>`).join('');
+  const lanes = [...el.children], xe = [...el.querySelectorAll('.car')], rong = Math.max(0, ...xe.map(c => c.offsetWidth)), cao = lanes[0] ? lanes[0].offsetHeight : 0;
+  const x = (c, t) => { c.style.left = Math.max(0, (c.parentNode.clientWidth - rong) * t) + 'px'; };   // cùng điểm thì icon thẳng hàng
+  if (!dong) { xe.forEach((c, i) => x(c, o[i].p[3] / max)); return false; }
+  el.classList.add('yen');
+  o.forEach((v, i) => { x(xe[i], v.dc / maxCu); lanes[i].style.transform = `translateY(${(v.k - i) * cao}px)`; lanes[i].style.zIndex = v.len > 0 ? 2 : 1; });
+  el.offsetHeight; el.classList.remove('yen');
+  setTimeout(() => {
+    if (!el.isConnected) return;
+    o.forEach((v, i) => { x(xe[i], v.p[3] / max); lanes[i].style.transform = ''; lanes[i].firstChild.textContent = v.h; if (v.len > 0) lanes[i].classList.add('vuot'); });
+    const t0 = performance.now(), dem = t => {
+      const k = Math.min(1, (t - t0) / 1100); o.forEach((v, i) => { lanes[i].lastChild.textContent = Math.round(v.dc + (v.p[3] - v.dc) * k); });
+      if (k < 1) requestAnimationFrame(dem); else setTimeout(() => lanes.forEach(l => l.classList.remove('vuot')), 500);
+    };
+    requestAnimationFrame(dem);
+  }, 900);
+  return o.some(v => v.len);
+}
+const p0 = ps => ps.every(p => p[3] === p[5]);   // câu đầu tiên: chưa có hạng cũ để so
+
+// Âm thanh tạo bằng Web Audio, không cần file
+let am = null, tat = false;
+function not(f, luc, dai, to = .16, kieu = 'triangle', f2) {
+  const t = am.currentTime + luc, o = am.createOscillator(), g = am.createGain();
+  o.type = kieu; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dai);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(to, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dai);
+  o.connect(g).connect(am.destination); o.start(t); o.stop(t + dai + .05);
+}
+const TIENG = {   // giai điệu ngũ cung
+  cau: () => [523, 659, 784, 1047].forEach((f, i) => not(f, i * .11, i === 3 ? .7 : .3)),
+  dem: () => not(880, 0, .12, .09, 'sine'),
+  dung: () => { [784, 1047].forEach((f, i) => not(f, i * .13, .5)); not(1319, .26, .8, .1, 'sine'); },
+  hang: () => { not(260, 0, .7, .07, 'sine', 900); [587, 784, 880, 1175].forEach((f, i) => not(f, .25 + i * .13, .28, .1)); },
+  het: () => [523, 659, 784, 659, 784, 1047].forEach((f, i) => not(f, i * .15, i === 5 ? 1.2 : .32))
+};
+function keu(t) {
+  if (tat) return;
+  try { am ||= new (window.AudioContext || window.webkitAudioContext)(); if (am.state === 'suspended') am.resume(); TIENG[t](); } catch {}
 }
 
 function phao() {

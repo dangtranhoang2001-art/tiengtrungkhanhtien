@@ -18,7 +18,7 @@ header b{font-size:20px;line-height:1.15}header .sp{margin-left:auto;text-align:
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* đường đua */
 .road{background:var(--road);color:#fff;border-radius:18px;padding:6px 14px;overflow:hidden}
-.lane{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;height:62px;border-bottom:3px dashed #83928f}
+.lane{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) 72px;gap:10px;align-items:center;height:62px;border-bottom:3px dashed #83928f}
 .lane:last-child{border:0}.lane.me{background:#6d7f7b;margin:0 -14px;padding:0 14px}
 .lane>b{font-size:22px;text-align:center}.lane .sc{font-size:22px;font-weight:700;min-width:44px;text-align:right}
 .trk{position:relative;height:100%}
@@ -30,6 +30,8 @@ header b{font-size:20px;line-height:1.15}header .sp{margin-left:auto;text-align:
 .oA{background:var(--A)}.oB{background:var(--B)}.oC{background:var(--C)}.oD{background:var(--D)}.oE{background:var(--E)}.oF{background:var(--F)}
 .opt{box-shadow:inset 0 -7px 0 rgba(0,0,0,.16),0 6px 16px rgba(43,61,69,.14)}
 .lane .trk{border-right:10px solid;border-image:repeating-linear-gradient(#fff 0 8px,#33454c 8px 16px) 10}
+.road{position:relative}.lane{background:var(--road);transition:transform 1.1s cubic-bezier(.5,.05,.2,1),background .4s}.lane.me{background:#6d868e}.lane.vuot{background:#3d8a7c;border-radius:12px}.yen .lane,.yen .car{transition:none!important}
+.lane small{display:inline-block;margin-left:8px;border-radius:99px;padding:0 9px;font-size:14px;font-weight:700;background:#fff}.len{color:var(--ok)}.xuong{color:#a9553f}
 /* đồng hồ */
 .tg{display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:14px;align-items:center}.tg div{height:18px;border-radius:99px;background:#fff;overflow:hidden;box-shadow:inset 0 1px 4px rgba(43,61,69,.18)}
 .tg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#59b8a6,#f0c36b);transition:width .25s linear}.tg b{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:#fff;border:6px solid #59b8a6;font-size:36px;line-height:1}
