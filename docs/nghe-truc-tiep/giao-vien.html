@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=6">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=7">
 <title>Giáo viên: phòng nghe trực tiếp</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:22px 20px 28px;display:flex;flex-direction:column;gap:18px}
@@ -12,7 +12,7 @@ body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:1240px;
 .bom .so{background:#f7faf8;color:var(--ink);border-radius:14px;padding:4px 22px;font:800 clamp(52px,9vw,104px)/1.1 "Baloo 2",monospace;letter-spacing:.08em;font-variant-numeric:tabular-nums}
 .bom .qr{background:#fff;padding:10px;border-radius:12px;width:min(230px,60vw)}.bom .qr svg{display:block;width:100%;height:auto}.bom a{color:#fff;font-weight:600;overflow-wrap:anywhere}
 .bai{background:var(--road);color:#fff;border-radius:20px;padding:20px;display:grid;gap:14px;align-content:start}.bai ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
-.bai li button{width:100%;display:flex;align-items:center;gap:8px;background:#6d7d79;color:#fff;padding:6px 10px;text-align:left}.bai li svg{flex:none;width:52px;height:30px}.bai li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bai li button{width:100%;display:flex;align-items:center;gap:8px;background:#6d7d79;color:#fff;padding:6px 10px;text-align:left}.bai .ic{width:38px;height:38px;font-size:25px}.bai li span:not(.ic){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dau{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}.dau b{font-size:26px}
 #cot{display:grid;gap:14px;flex:1;min-height:300px}#cot.l2{grid-template-columns:1fr 1fr}#cot.l3{grid-template-columns:repeat(3,1fr)}#cot.l4{grid-template-columns:repeat(4,1fr)}
 @media(max-width:700px){#cot.l3,#cot.l4{grid-template-columns:1fr 1fr}}
@@ -34,7 +34,7 @@ table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px}th,
 </style></head><body>
 <header><div class="logo">汉语<br>加油站</div><div class="sp"><span class="net" id="net"></span><span id="mang">Chưa mở phòng</span></div></header>
 <main id="than"></main><div id="bao" role="status" hidden></div>
-<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=6"></script>
+<script src="mqtt.min.js"></script><script src="qrcode.js"></script><script src="chung.js?v=7"></script>
 <script>
 {
 const TOIDA = 60, than = $('than'), KEY = 'ntt-gv2';
@@ -127,7 +127,7 @@ function nhanTin(m) {
   const id = m.id; if (!g || typeof id !== 'string' || !/^[a-z0-9]{5,12}$/.test(id) || g.kick.includes(id)) return;
   if (m.t === 'vao') {
     const ten = String(m.ten || '').trim().slice(0, 20); if (!ten) return;
-    const cu = g.ps[id], mau = Math.abs(m.mau | 0) % MAU.length;
+    const cu = g.ps[id], mau = Math.abs(m.mau | 0) % ICON.length;
     if (!cu && Object.keys(g.ps).length >= TOIDA) return phat();
     if (cu && cu.goc === ten && cu.mau === mau) return phat();
     let t = ten, k = 2; while (Object.entries(g.ps).some(([i, p]) => i !== id && p.ten === t)) t = ten + ' ' + k++;
@@ -149,7 +149,7 @@ function ve() {
   if (g.ph === 'lobby') {
     const link = new URL('./', location.href).href.replace(/#.*/, '') + '#p' + g.ma, qr = qrcode(0, 'M'); qr.addData(link); qr.make();
     than.innerHTML = `<div class="hai"><div class="bom"><h2>Mã phòng</h2><div class="so">${g.ma}</div><div class="qr">${qr.createSvgTag({ scalable: true, margin: 1 })}</div><a href="${esc(link)}" target="_blank" rel="noopener">${esc(link)}</a><button data-l="chep" data-link="${esc(link)}">Chép link cho học sinh</button></div>
-<div class="bai"><h2>${ps.length} học sinh</h2><ul>${ps.map(p => `<li><button data-kick="${p[0]}" title="Bấm để mời ra khỏi phòng">${xe(p[2])}<span>${esc(p[1])}</span></button></li>`).join('')}</ul></div></div>
+<div class="bai"><h2>${ps.length} học sinh</h2><ul>${ps.map(p => `<li><button data-kick="${p[0]}" title="Bấm để mời ra khỏi phòng">${hinh(p[2])}<span>${esc(p[1])}</span></button></li>`).join('')}</ul></div></div>
 <div class="row dk"><button class="main" data-l="batdau" ${ps.length ? '' : 'disabled'}>Bắt đầu câu ${so(0)}</button><button data-l="huy">Đóng phòng</button></div>`;
     return;
   }

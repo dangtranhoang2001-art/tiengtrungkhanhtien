@@ -22,7 +22,8 @@ header b{font-size:20px;line-height:1.15}header .sp{margin-left:auto;text-align:
 .lane>b{font-size:22px;text-align:center}.lane .sc{font-size:22px;font-weight:700;min-width:44px;text-align:right}
 .trk{position:relative;height:100%}
 .car{position:absolute;top:50%;left:0;transform:translateY(-50%);display:flex;align-items:center;gap:8px;max-width:100%;transition:left 1.2s cubic-bezier(.3,.9,.4,1)}
-.car svg{flex:none;width:66px;height:36px}.car span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.ic{flex:none;display:grid;place-content:center;width:46px;height:46px;border-radius:50%;background:#fff;font:30px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.car span:not(.ic){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
 /* đáp án */
 .opt{display:flex;align-items:center;justify-content:center;gap:14px;border-radius:18px;color:#fff;font-weight:800;font-size:clamp(44px,9vw,84px);line-height:1;transition:opacity .3s}
 .oA{background:var(--A)}.oB{background:var(--B)}.oC{background:var(--C)}.oD{background:var(--D)}.oE{background:var(--E)}.oF{background:var(--F)}

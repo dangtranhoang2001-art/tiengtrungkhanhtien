@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=6">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=7">
 <title>Nghe và chọn đáp án</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
 form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label{font-weight:700;display:grid;gap:5px}
 #ma{font-size:34px;font-weight:800;letter-spacing:.18em;text-align:center}
-.xes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.xes button{background:var(--road);padding:6px;border:4px solid var(--road)}.xes button[aria-pressed=true]{border-color:var(--red);background:#82938f}.xes svg{width:100%;max-width:72px;display:block;margin:auto}
+.xes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.xes button{display:grid;place-content:center;background:#e4ebe7;padding:5px;border:3px solid transparent}.xes button[aria-pressed=true]{border-color:var(--red);background:#fff}.xes .ic{background:none}
 #loi{color:var(--red);font-weight:700;min-height:1.4em}
 #nut{flex:1;display:grid;gap:12px;grid-template-columns:1fr 1fr;min-height:300px}#nut.l3{grid-template-columns:1fr}
 #nut button{width:100%;height:100%;min-height:92px}#nut .chon{outline:7px solid var(--ink);outline-offset:-7px}#nut.da button:not(.chon){background:#8b9793}
@@ -20,22 +20,22 @@ form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label
 <h1>Vào phòng</h1>
 <label>Mã phòng<input id="ma" inputmode="numeric" maxlength="5" placeholder="12345" required></label>
 <label>Tên của em<input id="ten" maxlength="20" placeholder="Ví dụ: Minh Anh" required></label>
-<div><b>Chọn xe</b><div class="xes" id="xes"></div></div>
+<div><b>Chọn icon</b><div class="xes" id="xes"></div></div>
 <p id="loi" role="alert"></p><button class="main">Vào phòng</button>
 </form>
 <div id="than" hidden style="display:contents"></div>
 </main>
-<script src="mqtt.min.js"></script><script src="chung.js?v=6"></script>
+<script src="mqtt.min.js"></script><script src="chung.js?v=7"></script>
 <script>
 {
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem('ntt-'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('ntt-'+k, JSON.stringify(v)); } catch {} } };
-let toi = kho.get('toi') || { id: Math.random().toString(36).slice(2, 12), ten: '', mau: Math.floor(Math.random() * 8) };
+let toi = kho.get('toi') || { id: Math.random().toString(36).slice(2, 12), ten: '', mau: Math.floor(Math.random() * ICON.length) };
 let mang, phong, st = null, chon = {}, cho = null, khoa = '', han = 0;
 const than = $('than');
 $('ten').value = toi.ten; $('ma').value = (location.hash.match(/^#p(\d{5})$/) || [])[1] || '';
-const veXe = () => { $('xes').innerHTML = MAU.map((_, i) => `<button type="button" data-m="${i}" aria-label="Xe ${i+1}" aria-pressed="${i === toi.mau}">${xe(i)}</button>`).join(''); };
-veXe();
-$('xes').onclick = e => { const b = e.target.closest('button'); if (b) { toi.mau = +b.dataset.m; veXe(); } };
+const veIcon = () => { $('xes').innerHTML = ICON.map((_, i) => `<button type="button" data-m="${i}" aria-label="Icon ${i+1}" aria-pressed="${i === toi.mau}">${hinh(i)}</button>`).join(''); };
+veIcon();
+$('xes').onclick = e => { const b = e.target.closest('button'); if (b) { toi.mau = +b.dataset.m; veIcon(); } };
 const xinVao = () => mang.gui(kenh(phong, 'hs'), { t: 'vao', id: toi.id, ten: toi.ten, mau: toi.mau });
 const guiDA = () => mang.gui(kenh(phong, 'hs'), { t: 'da', id: toi.id, v: st.v, i: st.i, a: chon[st.i] });
 
@@ -85,7 +85,7 @@ function ve(p) {
     veDuong($('dg'), st.ps, toi.id, 8);
   }
 }
-const lan = p => `<div class="lane" style="grid-template-columns:1fr"><div class="trk"><div class="car">${xe(p[2])}<span>${esc(p[1])}</span></div></div></div>`;
+const lan = p => `<div class="lane" style="grid-template-columns:1fr"><div class="trk"><div class="car">${hinh(p[2])}<span>${esc(p[1])}</span></div></div></div>`;
 than.onclick = e => {
   const b = e.target.closest('[data-a]'); if (!b || st.ph !== 'ask' || st.doi) return;
   if (st.nhanh && chon[st.i] != null) return;
