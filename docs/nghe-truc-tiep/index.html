@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap"><link rel="stylesheet" href="chung.css?v=2">
 <title>Nghe và chọn đáp án</title>
 <style>
 body{display:flex;flex-direction:column}main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:18px 16px 24px;display:flex;flex-direction:column;gap:16px}
 form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label{font-weight:700;display:grid;gap:5px}
 #ma{font-size:34px;font-weight:800;letter-spacing:.18em;text-align:center}
-.xes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.xes button{background:var(--road);padding:6px;border:4px solid var(--road)}.xes button[aria-pressed=true]{border-color:var(--red);background:#5a5d66}.xes svg{width:100%;max-width:72px;display:block;margin:auto}
+.xes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.xes button{background:var(--road);padding:6px;border:4px solid var(--road)}.xes button[aria-pressed=true]{border-color:var(--red);background:#82938f}.xes svg{width:100%;max-width:72px;display:block;margin:auto}
 #loi{color:var(--red);font-weight:700;min-height:1.4em}
 #nut{flex:1;display:grid;gap:12px;grid-template-columns:1fr 1fr;min-height:300px}#nut.l3{grid-template-columns:1fr}
-#nut button{width:100%;height:100%;min-height:92px}#nut .chon{outline:7px solid var(--ink);outline-offset:-7px}#nut.da button:not(.chon){background:#8a7f63}
+#nut button{width:100%;height:100%;min-height:92px}#nut .chon{outline:7px solid var(--ink);outline-offset:-7px}#nut.da button:not(.chon){background:#8b9793}
 #nut.l2{font-size:0}#nut.l2 .opt{font-size:clamp(34px,10vw,60px)}
 .to{border-radius:20px;padding:22px;text-align:center;background:#fff}.to h2{font-size:34px}.to.dung{background:var(--ok);color:#fff}.to.sai{background:var(--red);color:#fff}
 .gx{display:grid;gap:8px}.gx div{background:#fff;border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}.gx .opt{font-size:22px;border-radius:9px;padding:9px 4px}.gx .d{outline:4px solid var(--ok)}
@@ -25,7 +25,7 @@ form{display:grid;gap:14px;background:#fff;border-radius:20px;padding:22px}label
 </form>
 <div id="than" hidden style="display:contents"></div>
 </main>
-<script src="mqtt.min.js"></script><script src="chung.js"></script>
+<script src="mqtt.min.js"></script><script src="chung.js?v=2"></script>
 <script>
 {
 const kho = { get(k){ try { return JSON.parse(localStorage.getItem('ntt-'+k)); } catch { return null; } }, set(k,v){ try { localStorage.setItem('ntt-'+k, JSON.stringify(v)); } catch {} } };

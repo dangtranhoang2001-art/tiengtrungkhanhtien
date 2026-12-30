@@ -1,4 +1,4 @@
-:root{color-scheme:light;--y:#ffcb1f;--ink:#1c1a14;--red:#d9202e;--road:#2f3136;--ok:#1b7f3b;--A:#c2255c;--B:#1864ab;--C:#a84e00;--D:#5f3dc4}
+:root{color-scheme:light;--y:#edf1ee;--ink:#2c3b38;--red:#a9553f;--tr:#3f6b66;--road:#596966;--ok:#3f7a57;--A:#a05868;--B:#4d7091;--C:#8a6a38;--D:#736192}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;min-height:100dvh;background:var(--y);color:var(--ink);font:17px/1.45 "Baloo 2","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
@@ -11,14 +11,14 @@ button.dark{background:var(--ink);color:#fff}
 input,select{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:8px 14px;font-size:18px}
 h1,h2,p{margin:0}h1{font-size:clamp(30px,5vw,48px);line-height:1.08}h2{font-size:26px;line-height:1.15}
 .logo{flex:none;width:58px;height:58px;border-radius:50%;background:var(--red);color:#fff;border:3px solid #fff;display:grid;place-content:center;text-align:center;font:700 14px/1.15 "Noto Sans SC","Microsoft YaHei",sans-serif}
-header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--ink);color:#fff}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--tr);color:#fff}
 header b{font-size:20px;line-height:1.15}header .sp{margin-left:auto;text-align:right;font-size:16px}
-.net{display:inline-block;width:11px;height:11px;border-radius:50%;background:#ff6b6b;margin-right:6px}.net.on{background:#51cf66}
+.net{display:inline-block;width:11px;height:11px;border-radius:50%;background:#d9a08f;margin-right:6px}.net.on{background:#a9dcb8}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 /* đường đua */
 .road{background:var(--road);color:#fff;border-radius:18px;padding:6px 14px;overflow:hidden}
-.lane{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;height:62px;border-bottom:3px dashed #7b7e86}
-.lane:last-child{border:0}.lane.me{background:#4a4d55;margin:0 -14px;padding:0 14px}
+.lane{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;height:62px;border-bottom:3px dashed #83928f}
+.lane:last-child{border:0}.lane.me{background:#6d7f7b;margin:0 -14px;padding:0 14px}
 .lane>b{font-size:22px;text-align:center}.lane .sc{font-size:22px;font-weight:700;min-width:44px;text-align:right}
 .trk{position:relative;height:100%}
 .car{position:absolute;top:50%;left:0;transform:translateY(-50%);display:flex;align-items:center;gap:8px;max-width:100%;transition:left 1.2s cubic-bezier(.3,.9,.4,1)}

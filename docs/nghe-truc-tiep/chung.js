@@ -1,10 +1,10 @@
 // Phần dùng chung cho trang giáo viên và trang học sinh: kết nối + vẽ.
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const MAU = ['#e03131', '#1c7ed6', '#2f9e44', '#f08c00', '#9c36b5', '#0c8599', '#e64980', '#f1f3f5'];
+const MAU = ['#c4705f', '#6f96b8', '#7fa886', '#d3a562', '#9b86b3', '#67a3a3', '#cf93a3', '#eef0ee'];
 const LETTERS = ['A', 'B', 'C', 'D'];
 const nhan = (loai, i) => loai === 2 ? ['Đúng', 'Sai'][i] : LETTERS[i];   // loai: 2 = Đúng/Sai, 3 = ABC, 4 = ABCD
-const xe = m => `<svg viewBox="0 0 66 36" aria-hidden="true"><path d="M4 26v-8q0-4 5-5l9-2 8-7q2-2 5-2h13q4 0 6 3l6 7 5 2q3 1 3 5v7z" fill="${MAU[m % MAU.length]}" stroke="#fff" stroke-width="1.5"/><path d="M23 12l6-6h6v6zM38 6h6q2 0 3 2l3 4H38z" fill="#d0ebff"/><path d="M60 17h3v4h-4z" fill="#ffe066"/><circle cx="17" cy="27" r="7" fill="#111" stroke="#adb5bd" stroke-width="2.5"/><circle cx="50" cy="27" r="7" fill="#111" stroke="#adb5bd" stroke-width="2.5"/></svg>`;
+const xe = m => `<svg viewBox="0 0 66 36" aria-hidden="true"><path d="M4 26v-8q0-4 5-5l9-2 8-7q2-2 5-2h13q4 0 6 3l6 7 5 2q3 1 3 5v7z" fill="${MAU[m % MAU.length]}" stroke="#fff" stroke-width="1.5"/><path d="M23 12l6-6h6v6zM38 6h6q2 0 3 2l3 4H38z" fill="#d0ebff"/><path d="M60 17h3v4h-4z" fill="#f3e3b0"/><circle cx="17" cy="27" r="7" fill="#33403d" stroke="#adb5bd" stroke-width="2.5"/><circle cx="50" cy="27" r="7" fill="#33403d" stroke="#adb5bd" stroke-width="2.5"/></svg>`;
 
 // Người chơi trong gói tin: [id, tên, màu, điểm, đã trả lời, điểm câu này]
 function xepHang(ps) {
