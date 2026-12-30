@@ -1,4 +1,4 @@
-const PB = 17;   // đổi số này khi cập nhật: máy học sinh còn bản cũ sẽ tự tải lại
+const PB = 18;   // đổi số này khi cập nhật: máy học sinh còn bản cũ sẽ tự tải lại
 // Phần dùng chung cho trang giáo viên và trang học sinh: kết nối + vẽ.
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
